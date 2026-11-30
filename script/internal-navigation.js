@@ -33,7 +33,9 @@
     const articleFiles = [
       "article-visual-attention.html",
       "article-mental-imagery.html",
-      "article-ai-product-photography.html"
+      "article-ai-product-photography.html",
+      "article-visual-complexity-brand-status.html",
+      "article-visual-attention-video.html"
     ];
 
     panel.querySelectorAll("[data-nav-link]").forEach((link) => {
