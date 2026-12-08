@@ -1,0 +1,21 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://abilitiesads.com/",
+        "https://abilitiesads.com/Services.html",
+        "https://abilitiesads.com/Photography.html",
+        "https://abilitiesads.com/Articles.html",
+        "https://abilitiesads.com/article-visual-attention-video.html"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless"
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}
