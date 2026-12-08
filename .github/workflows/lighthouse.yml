@@ -50,10 +50,10 @@ jobs:
             } catch {}
           }
           if (rows.length) {
-            const table = ['| Page | Performance | Accessibility | Best Practices | SEO |', '|---|---:|---:|---:|---:|', ...rows.map((row) => '| ' + row.join(' | ') + ' |')].join('\\n') + '\\n';
-            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Lighthouse results\\n\\n' + table);
+            const table = ['| Page | Performance | Accessibility | Best Practices | SEO |', '|---|---:|---:|---:|---:|', ...rows.map((row) => '| ' + row.join(' | ') + ' |')].join('\n') + '\n';
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Lighthouse results\n\n' + table);
           } else {
-            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Lighthouse report JSON files were not found.\\n');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Lighthouse report JSON files were not found.\n');
           }
           NODE
 
