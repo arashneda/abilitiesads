@@ -1,0 +1,42 @@
+name: Build and verify gallery delivery
+on:
+  push:
+    branches: [performance/gallery-real-world-v2]
+    paths:
+      - 'script/build-gallery-delivery.mjs'
+      - '.github/workflows/gallery-delivery-build.yml'
+permissions:
+  contents: write
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Produce lightweight derivatives from existing site photos
+        run: |
+          ffmpeg -version
+          node script/build-gallery-delivery.mjs
+          node --check script/photography.js
+          git diff --exit-code -- 'photo/*.webp'
+      - name: Test full gallery and lightbox on mobile and desktop
+        run: |
+          npm install --no-save --package-lock=false playwright
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/gallery-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/Photography.html >/dev/null && break; sleep 1; done
+          node script/test-gallery-delivery.mjs
+      - name: Save tested derivatives to the performance branch only
+        if: github.ref == 'refs/heads/performance/gallery-real-world-v2'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Photography.html gallery-performance-manifest.json photo/gallery photo/lightbox
+          git diff --cached --stat
+          git commit -m "Generate and verify lightweight photography display assets"
+          git push origin HEAD:refs/heads/performance/gallery-real-world-v2
+          echo "GALLERY_CANDIDATE_COMMIT $(git rev-parse HEAD)"
