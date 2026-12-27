@@ -320,3 +320,9 @@ body {
   font-size: 14px;
   color: #325e89;
 }
+
+/* Status and explicit full-resolution access; the gallery layout is unchanged. */
+.lb-status { margin: 4px 0; font-size: 13px; color: #333; min-height: 1.2em; }
+.lb-full { display: inline-block; color: #325e89; font-size: 13px; font-weight: 600; padding: 6px 12px; background: rgba(255,255,255,.82); border-radius: 12px; }
+.lb-status:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .service-image img, .lightbox, .lightbox-content img { transition: none; } }
