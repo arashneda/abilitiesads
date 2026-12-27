@@ -1,0 +1,225 @@
+name: Phase 1 round 3 mobile optimization and all-page verification
+on:
+  push:
+    branches: [performance/abilitiesads-phase1-20261227]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    name: Generate mobile assets (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: fonts
+            path: |
+              fonts/
+              css/fonts-local.css
+          - group: photo
+            path: photo/mobile/
+          - group: graphic
+            path: Graphicdesign/mobile/
+          - group: articles
+            path: article_photo/mobile/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow if needed
+        run: |
+          if ! /usr/bin/python3 -c "from PIL import features; assert features.check('webp')"; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends python3-pil
+          fi
+      - name: Generate asset derivatives and verify
+        env:
+          GROUP: ${{ matrix.group }}
+        run: /usr/bin/python3 script/generate-mobile-assets.py "$GROUP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-assets-${{ matrix.group }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error
+          retention-days: 14
+  smoke:
+    name: Mobile and desktop browser tests (14 pages plus gallery flows)
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: cd132e5751bb9a31b1ff4953397d1075a7434a99
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-fonts
+          path: candidate/.
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-photo
+          path: candidate/photo/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-graphic
+          path: candidate/Graphicdesign/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-articles
+          path: candidate/article_photo/mobile/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify native resources and browser behavior
+        run: |
+          cd candidate
+          node script/verify-phase1.mjs
+          npm install --no-save --no-package-lock playwright-core@1.58.2
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_PATH"
+          python3 -m http.server 8765 --directory . >/tmp/r3-candidate.log 2>&1 &
+          candidate_pid=$!
+          python3 -m http.server 8766 --directory ../baseline >/tmp/r3-baseline.log 2>&1 &
+          baseline_pid=$!
+          trap 'kill "$candidate_pid" "$baseline_pid" || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node script/verify-browser-phase1.mjs
+          node script/verify-mobile-r3.mjs
+  mobile:
+    name: Mobile paired three-trial (${{ matrix.page }})
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [Photography.html, Graphic-Design.html, Articles.html, addVideoAi.html]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: cd132e5751bb9a31b1ff4953397d1075a7434a99
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-fonts
+          path: candidate/.
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-photo
+          path: candidate/photo/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-graphic
+          path: candidate/Graphicdesign/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-articles
+          path: candidate/article_photo/mobile/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @lhci/cli@0.16.x
+      - name: Lab configuration
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          node <<'NODE'
+          const pages=['/'+process.env.PAGE],runs=3;
+          const fs=require('fs');
+          const settings={chromeFlags:'--no-sandbox --headless'};
+          if(process.env.DEVICE==='desktop') Object.assign(settings,{formFactor:'desktop',screenEmulation:{mobile:false,width:1350,height:940,deviceScaleFactor:1,disabled:false},throttlingMethod:'simulate',throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1}});
+          const config={ci:{collect:{staticDistDir:'.',url:pages.map(p=>'http://localhost'+p),numberOfRuns:runs,settings}}};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/r3-lhci.json',JSON.stringify(config));
+          NODE
+      - name: Measure previous optimized checkout
+        working-directory: baseline
+        run: lhci collect --config="$RUNNER_TEMP/r3-lhci.json"
+      - name: Measure round 3 checkout
+        working-directory: candidate
+        run: lhci collect --config="$RUNNER_TEMP/r3-lhci.json"
+      - name: Report median and variation
+        if: always()
+        env:
+          MODE: paired-mobile
+          EXPECTED: '3'
+        run: node candidate/script/report-mobile-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r3-mobile-${{ matrix.page }}
+          path: |
+            baseline/.lighthouseci/
+            candidate/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+  fullsite:
+    name: Broad single-trial audit (${{ matrix.device }})
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-fonts
+          path: candidate/.
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-photo
+          path: candidate/photo/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-graphic
+          path: candidate/Graphicdesign/mobile/
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-assets-articles
+          path: candidate/article_photo/mobile/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @lhci/cli@0.16.x
+      - name: Lab configuration
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          node <<'NODE'
+          const other=['/','/Services.html','/Web-Design.html','/article-visual-attention.html','/article-mental-imagery.html','/article-ai-product-photography.html','/article-visual-complexity-brand-status.html','/article-visual-attention-video.html','/aboutus.html','/contactus.html'];
+          const pages=process.env.DEVICE==='mobile'?other:[...other,'/Photography.html','/Graphic-Design.html','/Articles.html','/addVideoAi.html'],runs=1;
+          const fs=require('fs');
+          const settings={chromeFlags:'--no-sandbox --headless'};
+          if(process.env.DEVICE==='desktop') Object.assign(settings,{formFactor:'desktop',screenEmulation:{mobile:false,width:1350,height:940,deviceScaleFactor:1,disabled:false},throttlingMethod:'simulate',throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1}});
+          const config={ci:{collect:{staticDistDir:'.',url:pages.map(p=>'http://localhost'+p),numberOfRuns:runs,settings}}};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/r3-lhci.json',JSON.stringify(config));
+          NODE
+      - name: Measure all remaining pages
+        working-directory: candidate
+        run: lhci collect --config="$RUNNER_TEMP/r3-lhci.json"
+      - name: Report broad audit
+        if: always()
+        env:
+          MODE: broad-${{ matrix.device }}
+          EXPECTED: '1'
+        run: node candidate/script/report-mobile-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r3-broad-${{ matrix.device }}
+          path: candidate/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
