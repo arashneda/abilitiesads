@@ -23,7 +23,7 @@ function pick(src, baseline, dir, edge, quality, limit) {
   return out;
 }
 const stats=[];
-html=html.replace(/<img\b[^>]*\bsrc="photo\/(?:previews\/|gallery\/)?(\d{3}\.webp)"[^>]*>/g,(tag,name)=>{
+html=html.replace(/<img\b[^>]*\bsrc="(?:\.\/)?photo\/(?:previews\/|gallery\/)?(\d{3}\.webp)"[^>]*>/g,(tag,name)=>{
   const src='photo/'+name;
   const current=tag.match(/\bsrc="([^"]+)"/)[1];
   const old=current.includes('/gallery/')?(fs.existsSync('photo/previews/'+name)?'photo/previews/'+name:src):current;
