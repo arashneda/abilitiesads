@@ -1,7 +1,5 @@
 name: Phase 1 round 3 mobile optimization and all-page verification
 on:
-  push:
-    branches: [performance/abilitiesads-phase1-20261227]
   workflow_dispatch:
 permissions:
   contents: read

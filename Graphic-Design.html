@@ -17,6 +17,8 @@
 
   <title>Graphicdesign</title>
   <link rel="stylesheet" href="./css/internal-navigation.css">
+<link rel="preload" as="image" href="Graphicdesign/mobile/001.webp" media="(max-width: 768px)" fetchpriority="high">
+<noscript><style>.deferred-card-image,.deferred-picture{display:none!important}</style></noscript>
 </head>
 
 
@@ -135,8 +137,9 @@
     <!-- ========================================section 4===================== -->
     <section class="service-section reverse">
       <div class="service-image">
-        <picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/004.webp"><img src="Graphicdesign/previews/004.webp" data-full-src="Graphicdesign/004.gif" alt="Photography" data-author=" Neda Shirazi"
-          data-genre="Video & Motion Graphic | Logo design" loading="lazy" decoding="async" /></picture>
+        <picture class="mobile-preview deferred-picture"><source media="(max-width: 768px)" data-deferred-srcset="Graphicdesign/mobile/004.webp"><img class="deferred-card-image" data-deferred-src="Graphicdesign/previews/004.webp" data-full-src="Graphicdesign/004.gif" alt="Photography" data-author=" Neda Shirazi"
+          data-genre="Video & Motion Graphic | Logo design" loading="lazy" decoding="async" /></picture><noscript><picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/004.webp"><img src="Graphicdesign/previews/004.webp" data-full-src="Graphicdesign/004.gif" alt="Photography" data-author=" Neda Shirazi"
+          data-genre="Video & Motion Graphic | Logo design" loading="lazy" decoding="async" /></picture></noscript>
       </div>
 
       <div class="service-content">
@@ -151,7 +154,7 @@
     <!-- ========================================section 5===================== -->
     <section class="service-section">
       <div class="service-image">
-        <picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/005.webp"><img src="Graphicdesign/previews/005.webp" data-full-src="Graphicdesign/005.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Poster design" loading="lazy" decoding="async" /></picture>
+        <picture class="mobile-preview deferred-picture"><source media="(max-width: 768px)" data-deferred-srcset="Graphicdesign/mobile/005.webp"><img class="deferred-card-image" data-deferred-src="Graphicdesign/previews/005.webp" data-full-src="Graphicdesign/005.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Poster design" loading="lazy" decoding="async" /></picture><noscript><picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/005.webp"><img src="Graphicdesign/previews/005.webp" data-full-src="Graphicdesign/005.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Poster design" loading="lazy" decoding="async" /></picture></noscript>
       </div>
       <div class="service-content">
         <div class="service-item">
@@ -167,7 +170,7 @@
     <!-- ========================================section 6===================== -->
     <section class="service-section reverse">
       <div class="service-image">
-        <picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/006.webp"><img src="Graphicdesign/previews/006.webp" data-full-src="Graphicdesign/006.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Imagery" loading="lazy" decoding="async" /></picture>
+        <picture class="mobile-preview deferred-picture"><source media="(max-width: 768px)" data-deferred-srcset="Graphicdesign/mobile/006.webp"><img class="deferred-card-image" data-deferred-src="Graphicdesign/previews/006.webp" data-full-src="Graphicdesign/006.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Imagery" loading="lazy" decoding="async" /></picture><noscript><picture class="mobile-preview"><source media="(max-width: 768px)" srcset="Graphicdesign/mobile/006.webp"><img src="Graphicdesign/previews/006.webp" data-full-src="Graphicdesign/006.webp" alt="Photography" data-author="Neda Shirazi" data-genre="Imagery" loading="lazy" decoding="async" /></picture></noscript>
       </div>
 
       <div class="service-content">
@@ -1066,6 +1069,7 @@
     <script src="./script/Graphic-Design.js"></script>
 <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
   <script src="./script/internal-navigation.js" defer></script>
+<script src="./script/defer-gallery-media.js" defer></script>
 </body>
 
 </html>

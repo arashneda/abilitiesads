@@ -318,3 +318,6 @@ body.internal-nav-page .internal-nav-back-to-top i {
 }
 /* A picture wrapper must not change the original flex-item dimensions. */
 .service-image picture.mobile-preview { display: contents; }
+
+/* Distant gallery media occupies its normal card space while waiting for the near-viewport observer. */
+.deferred-card-image:not([src]) { visibility:hidden; }
