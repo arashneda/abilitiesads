@@ -1,0 +1,74 @@
+name: Verify optimized site after publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'css/site-icon-pack.css'
+      - 'script/defer-gallery-media.js'
+      - '.github/workflows/phase1-live-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    name: Verify published release and mobile loading
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for exact release assets at the public domain
+        run: |
+          base=https://abilitiesads.com
+          ready=0
+          for attempt in {1..36}; do
+            if curl -fsSL --compressed --max-time 12 "$base/css/site-icon-pack.css?release=$GITHUB_SHA" -o /tmp/live-icons.css && cmp -s /tmp/live-icons.css css/site-icon-pack.css && curl -fsSL --compressed --max-time 12 "$base/script/defer-gallery-media.js?release=$GITHUB_SHA" -o /tmp/live-defer.js && cmp -s /tmp/live-defer.js script/defer-gallery-media.js; then
+              ready=1
+              break
+            fi
+            echo "Waiting for deployment (attempt $attempt)"
+            sleep 10
+          done
+          test "$ready" = 1
+          echo "LIVE_RELEASE_ASSETS_MATCH $GITHUB_SHA"
+      - name: Check HTTP status of all 14 live pages and preview media
+        run: |
+          base=https://abilitiesads.com
+          for page in index.html Services.html Photography.html Graphic-Design.html Web-Design.html addVideoAi.html Articles.html article-visual-attention.html article-mental-imagery.html article-ai-product-photography.html article-visual-complexity-brand-status.html article-visual-attention-video.html aboutus.html contactus.html; do
+            code=$(curl -fsSL --max-time 30 -o /dev/null -w '%{http_code}' "$base/$page?release=$GITHUB_SHA")
+            test "$code" = 200
+            echo "LIVE_PAGE_OK $page $code"
+          done
+          for asset in css/fonts-local.css photo/mobile/001.webp Graphicdesign/mobile/001.webp article_photo/mobile/001.webp videoAi/posters/001.webp; do
+            curl -fsSL --compressed --max-time 30 "$base/$asset?release=$GITHUB_SHA" -o /tmp/live-check
+            cmp -s /tmp/live-check "$asset"
+            echo "LIVE_ASSET_OK $asset"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse CI
+        run: npm install --global @lhci/cli@0.16.x
+      - name: Single-trial public mobile audit
+        run: |
+          cat > "$RUNNER_TEMP/live-lhci.json" <<'JSON'
+          {"ci":{"collect":{"url":["https://abilitiesads.com/","https://abilitiesads.com/Photography.html","https://abilitiesads.com/Graphic-Design.html","https://abilitiesads.com/addVideoAi.html","https://abilitiesads.com/Articles.html","https://abilitiesads.com/Services.html","https://abilitiesads.com/Web-Design.html","https://abilitiesads.com/aboutus.html"],"numberOfRuns":1,"settings":{"chromeFlags":"--no-sandbox --headless"}}}}
+          JSON
+          lhci collect --config="$RUNNER_TEMP/live-lhci.json"
+      - name: Report public lab measurements
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          const dir='.lighthouseci',reports=[];
+          if(fs.existsSync(dir))for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.json')))try{const r=JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));if(!r.finalDisplayedUrl||!r.categories?.performance||r.runtimeError)continue;reports.push({page:new URL(r.finalDisplayedUrl).pathname,score:Math.round(r.categories.performance.score*100),LCP_ms:Math.round(r.audits['largest-contentful-paint'].numericValue),CLS:r.audits['cumulative-layout-shift'].numericValue});}catch{}
+          console.log('LIVE_LAB_METRICS '+JSON.stringify(reports));
+          if(reports.length!==8)process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-release-lighthouse
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

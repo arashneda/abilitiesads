@@ -1,0 +1,23 @@
+name: Phase 1 round 3 diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    name: Analyze completed mobile Lighthouse reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52062290243
+          name: phase1-round2-mobile
+          path: prior
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node script/diagnose-phase1.mjs prior

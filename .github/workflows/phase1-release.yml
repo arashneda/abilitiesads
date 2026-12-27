@@ -1,0 +1,74 @@
+name: Phase 1 release verification
+on:
+  push:
+    branches: [performance/abilitiesads-phase1-20261227]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: Full browser regression and release-specific tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ed3d9496d06f9dee7a2d0d0d1f7785b633c594cd
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser verification
+        run: |
+          cd candidate
+          node script/verify-phase1.mjs
+          node --check script/defer-gallery-media.js
+          npm install --no-save --no-package-lock playwright-core@1.58.2
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_PATH"
+          python3 -m http.server 8765 --directory . >/tmp/r4-candidate.log 2>&1 &
+          candidate_pid=$!
+          python3 -m http.server 8766 --directory ../baseline >/tmp/r4-baseline.log 2>&1 &
+          baseline_pid=$!
+          trap 'kill "$candidate_pid" "$baseline_pid" || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node script/verify-browser-phase1.mjs
+          node script/verify-mobile-r3.mjs
+          node script/verify-release-r4.mjs
+  mobile:
+    name: Release mobile check (${{ matrix.page }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [Graphic-Design.html, addVideoAi.html, Articles.html, Services.html, Web-Design.html, aboutus.html]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @lhci/cli@0.16.x
+      - name: Configure focused mobile trials
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          node <<'NODE'
+          const fs=require('fs');const config={ci:{collect:{staticDistDir:'.',url:['http://localhost/'+process.env.PAGE],numberOfRuns:3,settings:{chromeFlags:'--no-sandbox --headless'}}}};fs.writeFileSync(process.env.RUNNER_TEMP+'/r4-lhci.json',JSON.stringify(config));
+          NODE
+      - name: Run Lighthouse
+        run: lhci collect --config="$RUNNER_TEMP/r4-lhci.json"
+      - name: Report median
+        if: always()
+        run: node script/report-release-r4.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r4-mobile-${{ matrix.page }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

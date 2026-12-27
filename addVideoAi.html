@@ -9,21 +9,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap"
-      rel="stylesheet" />
+    <link rel="stylesheet" href="./css/fonts-local.css">
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    
 
     <link rel="stylesheet" href="./css/addVideoAi.css" />
 
-    <title>Web Design</title>
+    <title>Ad Video &amp; AI | Abilities Ads</title>
     <link rel="stylesheet" href="./css/internal-navigation.css">
+<link rel="preload" as="image" href="videoAi/posters/001.webp" media="(max-width: 768px)" fetchpriority="high">
+<noscript><style>.deferred-card-image,.deferred-picture{display:none!important}</style></noscript>
 </head>
 
   <!-- data-size="All scale" -->
@@ -77,8 +75,8 @@
     <!-- ===================== PAGE INFO ===================== -->
 
     <div class="info">
-      <a href="Services.html">
-        <i class="fa-solid fa-right-to-bracket"></i>
+      <a href="Services.html" aria-label="Back to services">
+        <i class="site-nav-arrow" aria-hidden="true"></i>
       </a>
 
       <h2>Ad Video & AI</h2>
@@ -105,14 +103,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/001.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/001.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="001" data-genre="Video" aria-label="Play video 001">
+          <img src="videoAi/posters/001.webp" alt="" fetchpriority="high" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/001.mp4">Watch video 001</a></noscript>
       </div>
 
       <div class="service-content">
@@ -139,7 +134,7 @@
           src="videoAi/002.webp"
           alt="Photography"
           data-author="Neda Shirazi"
-          data-genre="AI Image" decoding="async" fetchpriority="high" />
+          data-genre="AI Image" decoding="async" loading="lazy" fetchpriority="low" />
       </div>
 
       <div class="service-content">
@@ -162,14 +157,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/003.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/003.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="002" data-genre="Video" aria-label="Play video 002">
+          <img class="deferred-card-image" data-deferred-src="videoAi/posters/003.webp" alt="" loading="lazy" decoding="async" /><noscript><img src="videoAi/posters/003.webp" alt="" loading="lazy" decoding="async" /></noscript>
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/003.mp4">Watch video 002</a></noscript>
       </div>
 
       <div class="service-content">
@@ -192,11 +184,15 @@
 
     <section class="service-section reverse">
       <div class="service-image">
-        <img
+        <img class="deferred-card-image"
+          data-deferred-src="videoAi/004.webp" data-full-src="videoAi/004.webp"
+          alt="Photography"
+          data-author="Neda Shirazi"
+          data-genre="AI Image" loading="lazy" decoding="async" /><noscript><img
           src="videoAi/004.webp"
           alt="Photography"
           data-author="Neda Shirazi"
-          data-genre="AI Image" loading="lazy" decoding="async" />
+          data-genre="AI Image" loading="lazy" decoding="async" /></noscript>
       </div>
 
       <div class="service-content">
@@ -219,14 +215,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/005.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/005.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="003" data-genre="Video" aria-label="Play video 003">
+          <img class="deferred-card-image" data-deferred-src="videoAi/posters/005.webp" alt="" loading="lazy" decoding="async" /><noscript><img src="videoAi/posters/005.webp" alt="" loading="lazy" decoding="async" /></noscript>
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/005.mp4">Watch video 003</a></noscript>
       </div>
 
       <div class="service-content">
@@ -249,11 +242,15 @@
 
     <section class="service-section reverse">
       <div class="service-image">
-        <img
+        <img class="deferred-card-image"
+          data-deferred-src="videoAi/006.webp" data-full-src="videoAi/006.webp"
+          alt="Photography"
+          data-author="Alireza Allamehzadeh"
+          data-genre="AI Image" loading="lazy" decoding="async" /><noscript><img
           src="videoAi/006.webp"
           alt="Photography"
           data-author="Alireza Allamehzadeh"
-          data-genre="AI Image" loading="lazy" decoding="async" />
+          data-genre="AI Image" loading="lazy" decoding="async" /></noscript>
       </div>
 
       <div class="service-content">
@@ -276,14 +273,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/007.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/007.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="004" data-genre="Video" aria-label="Play video 004">
+          <img class="deferred-card-image" data-deferred-src="videoAi/posters/007.webp" alt="" loading="lazy" decoding="async" /><noscript><img src="videoAi/posters/007.webp" alt="" loading="lazy" decoding="async" /></noscript>
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/007.mp4">Watch video 004</a></noscript>
       </div>
 
       <div class="service-content">
@@ -306,11 +300,15 @@
 
     <section class="service-section reverse">
       <div class="service-image">
-        <img
+        <img class="deferred-card-image"
+          data-deferred-src="videoAi/008.webp" data-full-src="videoAi/008.webp"
+          alt="Photography"
+          data-author="Alireza Allamehzadeh"
+          data-genre="AI Image" loading="lazy" decoding="async" /><noscript><img
           src="videoAi/008.webp"
           alt="Photography"
           data-author="Alireza Allamehzadeh"
-          data-genre="AI Image" loading="lazy" decoding="async" />
+          data-genre="AI Image" loading="lazy" decoding="async" /></noscript>
       </div>
 
       <div class="service-content">
@@ -333,14 +331,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/009.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/009.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="005" data-genre="Video" aria-label="Play video 005">
+          <img class="deferred-card-image" data-deferred-src="videoAi/posters/009.webp" alt="" loading="lazy" decoding="async" /><noscript><img src="videoAi/posters/009.webp" alt="" loading="lazy" decoding="async" /></noscript>
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/009.mp4">Watch video 005</a></noscript>
       </div>
 
       <div class="service-content">
@@ -363,11 +358,15 @@
 
     <section class="service-section reverse">
       <div class="service-image">
-        <img
+        <img class="deferred-card-image"
+          data-deferred-src="videoAi/010.webp" data-full-src="videoAi/010.webp"
+          alt="Photography"
+          data-author="Neda Shirazi"
+          data-genre="AI Image" loading="lazy" decoding="async" /><noscript><img
           src="videoAi/010.webp"
           alt="Photography"
           data-author="Neda Shirazi"
-          data-genre="AI Image" loading="lazy" decoding="async" />
+          data-genre="AI Image" loading="lazy" decoding="async" /></noscript>
       </div>
 
       <div class="service-content">
@@ -390,14 +389,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/011.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/011.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="006" data-genre="Video" aria-label="Play video 006">
+          <img src="videoAi/posters/011.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/011.mp4">Watch video 006</a></noscript>
       </div>
 
       <div class="service-content">
@@ -714,29 +710,29 @@
     <!-- ===================== LIGHTBOX ================== -->
     <!-- ================================================= -->
 
-    <div class="lightbox" id="lightbox">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" aria-hidden="true">
       <!-- CLOSE BUTTON -->
 
-      <span class="close-btn"> &times; </span>
+      <button type="button" class="close-btn" aria-label="Close preview"> &times; </button>
 
       <!-- PREVIOUS -->
 
-      <button class="nav prev">&#10094;</button>
+      <button type="button" class="nav prev" aria-label="Previous media">&#10094;</button>
 
       <!-- NEXT -->
 
-      <button class="nav next">&#10095;</button>
+      <button type="button" class="nav next" aria-label="Next media">&#10095;</button>
 
       <!-- LIGHTBOX CONTENT -->
 
       <div class="lightbox-content">
         <!-- IMAGE -->
 
-        <img id="lightbox-img" src="" alt="" />
+        <img id="lightbox-img" alt="" />
 
         <!-- VIDEO -->
 
-        <video id="lightbox-video" controls muted loop playsinline></video>
+        <video id="lightbox-video" controls muted loop playsinline preload="none"></video>
 
         <!-- INFORMATION OVERLAY -->
 
@@ -759,7 +755,8 @@
     <!-- ===================== JAVASCRIPT ===================== -->
 
     <script src="./script/addVideoAi.js"></script>
-  <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></button>
+  <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
   <script src="./script/internal-navigation.js" defer></script>
+<script src="./script/defer-gallery-media.js" defer></script>
 </body>
 </html>

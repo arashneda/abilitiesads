@@ -247,7 +247,7 @@ body.articles-index {
 .article-hero .article-title-row h1 { margin: 0; color: #172536; font: 700 clamp(14px, 1.55vw, 20px)/1.8 "Vazirmatn", sans-serif; }
 .article-deck { max-width: 780px; margin: 0 auto 32px; color: var(--article-muted); font: 400 16px/2.2 "Vazirmatn", sans-serif; }
 .article-hero-image { margin: 0; overflow: hidden; border-radius: 12px; background: #e5e9ed; }
-.article-hero-image img { display: block; width: 100%; max-height: 590px; object-fit: cover; }
+.article-hero-image img { display: block; width: 100%; height: auto; max-height: 590px; object-fit: cover; }
 .image-note { margin: 10px 0 0; color: #788797; font: 12px/1.8 "Vazirmatn", sans-serif; text-align: right; }
 .article-layout { display: grid; grid-template-columns: minmax(190px, 235px) minmax(0, 1fr); justify-content: center; gap: clamp(24px, 4vw, 54px); align-items: start; direction: ltr; }
 .article-sidebar { position: sticky; top: 28px; padding: 22px 18px; border: 1px solid var(--article-line); border-radius: 10px; background: rgba(251, 252, 253, .94); direction: rtl; }
