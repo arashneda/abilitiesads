@@ -18,8 +18,13 @@ function convert(src, out, edge, quality, limit) {
 function pick(src, baseline, dir, edge, quality, limit) {
   if(read(baseline) <= limit*0.55) return baseline;
   const out = 'photo/'+dir+'/'+path.basename(src);
-  convert(src,out,edge,quality,limit);
-  if (read(out)>=read(baseline)*0.92) {fs.unlinkSync(out);return baseline;}
+  let maxEdge=edge;
+  convert(src,out,maxEdge,quality,limit);
+  while (read(out)>limit && maxEdge>320) {
+    maxEdge=Math.floor(maxEdge*0.78);
+    convert(src,out,maxEdge,quality,limit);
+  }
+  if (read(out)>=read(baseline) || (read(baseline)<=limit && read(out)>=read(baseline)*0.92)) {fs.unlinkSync(out);return baseline;}
   return out;
 }
 const stats=[];
@@ -36,7 +41,7 @@ html=html.replace(/<img\b[^>]*\bsrc="(?:\.\/)?photo\/(?:previews\/|gallery\/)?(\
 });
 assert.equal(stats.length,110,'Expected every photography card');
 assert.ok(stats.every(x=>x.card<=x.old && x.display<=x.original));
-assert.ok(stats.every(x=>x.display<=350000),'Display images must be <=350 kB');
+assert.ok(stats.every(x=>x.display<=350000),'Oversized display: '+JSON.stringify(stats.filter(x=>x.display>350000)));
 if(!html.includes('id="lb-full"')) html=html.replace('<p class="lb-desc" id="lb-info"></p>','<p class="lb-desc" id="lb-info"></p>\n      <p class="lb-status" id="lb-status" role="status" aria-live="polite"></p>\n      <a class="lb-full" id="lb-full" target="_blank" rel="noopener">View full-resolution photo</a>');
 if(!html.includes('as="font"')) html=html.replace('<link rel="stylesheet" href="./css/fonts-local.css">','<link rel="preload" href="./fonts/font-890de452eac592c6.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="./css/fonts-local.css">');
 fs.writeFileSync(file,html);
