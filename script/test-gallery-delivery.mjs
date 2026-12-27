@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 const manifest=JSON.parse(fs.readFileSync('gallery-performance-manifest.json','utf8'));
 assert.equal(manifest.images.length,110);
 assert.ok(manifest.result.newCardBytes<manifest.result.previousCardBytes);
 assert.ok(manifest.result.photo109.display<manifest.result.photo109.original/5);
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--no-sandbox']});
 try {
   for(const viewport of [{width:375,height:667},{width:1440,height:900}]){
     const page=await browser.newPage({viewport});
