@@ -1,0 +1,118 @@
+name: Phase 1 preview media and speed comparison
+on:
+  push:
+    branches:
+      - performance/abilitiesads-phase1-20261227
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    name: Generate ${{ matrix.kind }} previews
+    strategy:
+      matrix:
+        kind: [video, photo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check FFmpeg
+        run: ffmpeg -version
+      - name: Create lightweight previews from originals
+        env:
+          PREVIEW_EXPORT: '1'
+        run: node script/generate-preview-media.mjs ${{ matrix.kind }}
+      - uses: actions/upload-artifact@v4
+        if: matrix.kind == 'video'
+        with:
+          name: video-posters
+          path: videoAi/posters/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: matrix.kind == 'photo'
+        with:
+          name: photo-previews
+          path: photo/previews/
+          if-no-files-found: error
+          retention-days: 14
+  compare:
+    name: Baseline vs candidate Lighthouse audit
+    needs: media
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: d5f32c9b7e0bd8b914af4723bcc9fcadd3abb99e
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-posters
+          path: candidate/videoAi/posters/
+      - uses: actions/download-artifact@v4
+        with:
+          name: photo-previews
+          path: candidate/photo/previews/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate gallery, image references, and sitemap
+        working-directory: candidate
+        run: node script/verify-phase1.mjs
+      - name: Install Lighthouse CI
+        run: npm install --global @lhci/cli@0.16.x
+      - name: Write common mobile lab configuration
+        run: |
+          cat > "${RUNNER_TEMP}/phase1-lhci.json" <<'JSON'
+          {"ci":{"collect":{"staticDistDir":".","url":["http://localhost/","http://localhost/Services.html","http://localhost/Photography.html","http://localhost/Graphic-Design.html","http://localhost/Web-Design.html","http://localhost/addVideoAi.html","http://localhost/Articles.html","http://localhost/article-visual-attention-video.html"],"numberOfRuns":1,"settings":{"chromeFlags":"--no-sandbox --headless"}}}}
+          JSON
+      - name: Measure baseline checkout (not deployed site)
+        working-directory: baseline
+        run: lhci collect --config="${RUNNER_TEMP}/phase1-lhci.json"
+      - name: Measure candidate checkout (not deployed site)
+        working-directory: candidate
+        run: lhci collect --config="${RUNNER_TEMP}/phase1-lhci.json"
+      - name: Report paired mobile lab metrics
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          function read(dir) {
+            const out={};
+            if(!fs.existsSync(dir)) return out;
+            for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.json'))) {
+              try {
+                const r=JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
+                if(!r.finalDisplayedUrl || !r.categories?.performance || r.runtimeError)continue;
+                const num = k => r.audits[k]?.numericValue ?? null;
+                out[new URL(r.finalDisplayedUrl).pathname]={score:Math.round(r.categories.performance.score*100),LCP_ms:Math.round(num('largest-contentful-paint')),CLS:num('cumulative-layout-shift'),TBT_ms:Math.round(num('total-blocking-time')),transferBytes:num('total-byte-weight')};
+              } catch {}
+            }
+            return out;
+          }
+          const before=read('baseline/.lighthouseci'),after=read('candidate/.lighthouseci');
+          const data={before,after}; console.log('PHASE1_METRICS '+JSON.stringify(data));
+          const rows=['| Page | Performance before / after | LCP ms before / after | Transfer bytes before / after |','|---|---:|---:|---:|'];
+          for(const page of Object.keys(before)) if(after[page]) {
+            const a=before[page],b=after[page];
+            rows.push('| '+page+' | '+a.score+' / '+b.score+' | '+a.LCP_ms+' / '+b.LCP_ms+' | '+a.transferBytes+' / '+b.transferBytes+' |');
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Paired mobile Lighthouse lab results (one run, local checkouts)\n\n'+rows.join('\n')+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-lighthouse-paired
+          path: |
+            baseline/.lighthouseci/
+            candidate/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

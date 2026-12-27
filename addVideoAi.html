@@ -22,7 +22,7 @@
 
     <link rel="stylesheet" href="./css/addVideoAi.css" />
 
-    <title>Web Design</title>
+    <title>Ad Video &amp; AI | Abilities Ads</title>
     <link rel="stylesheet" href="./css/internal-navigation.css">
 </head>
 
@@ -105,14 +105,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/001.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/001.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="001" data-genre="Video" aria-label="Play video 001">
+          <img src="videoAi/posters/001.webp" alt="" fetchpriority="high" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/001.mp4">Watch video 001</a></noscript>
       </div>
 
       <div class="service-content">
@@ -162,14 +159,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/003.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/003.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="002" data-genre="Video" aria-label="Play video 002">
+          <img src="videoAi/posters/003.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/003.mp4">Watch video 002</a></noscript>
       </div>
 
       <div class="service-content">
@@ -219,14 +213,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/005.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/005.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="003" data-genre="Video" aria-label="Play video 003">
+          <img src="videoAi/posters/005.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/005.mp4">Watch video 003</a></noscript>
       </div>
 
       <div class="service-content">
@@ -276,14 +267,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/007.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/007.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="004" data-genre="Video" aria-label="Play video 004">
+          <img src="videoAi/posters/007.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/007.mp4">Watch video 004</a></noscript>
       </div>
 
       <div class="service-content">
@@ -333,14 +321,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/009.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/009.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="005" data-genre="Video" aria-label="Play video 005">
+          <img src="videoAi/posters/009.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/009.mp4">Watch video 005</a></noscript>
       </div>
 
       <div class="service-content">
@@ -390,14 +375,11 @@
 
     <section class="service-section">
       <div class="service-image">
-        <video
-          src="videoAi/011.mp4"
-          controls
-          muted
-          loop
-          playsinline
-          data-author="Neda Shirazi | Alireza Allamehzadeh"
-          data-genre="Video"></video>
+        <button type="button" class="video-preview" data-video-src="videoAi/011.mp4" data-author="Neda Shirazi | Alireza Allamehzadeh" data-number="006" data-genre="Video" aria-label="Play video 006">
+          <img src="videoAi/posters/011.webp" alt="" loading="lazy" decoding="async" />
+          <span class="video-preview-label" aria-hidden="true"><span class="video-preview-icon">▶</span> Play video</span>
+        </button>
+        <noscript><a href="videoAi/011.mp4">Watch video 006</a></noscript>
       </div>
 
       <div class="service-content">
@@ -714,29 +696,29 @@
     <!-- ===================== LIGHTBOX ================== -->
     <!-- ================================================= -->
 
-    <div class="lightbox" id="lightbox">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" aria-hidden="true">
       <!-- CLOSE BUTTON -->
 
-      <span class="close-btn"> &times; </span>
+      <button type="button" class="close-btn" aria-label="Close preview"> &times; </button>
 
       <!-- PREVIOUS -->
 
-      <button class="nav prev">&#10094;</button>
+      <button type="button" class="nav prev" aria-label="Previous media">&#10094;</button>
 
       <!-- NEXT -->
 
-      <button class="nav next">&#10095;</button>
+      <button type="button" class="nav next" aria-label="Next media">&#10095;</button>
 
       <!-- LIGHTBOX CONTENT -->
 
       <div class="lightbox-content">
         <!-- IMAGE -->
 
-        <img id="lightbox-img" src="" alt="" />
+        <img id="lightbox-img" alt="" />
 
         <!-- VIDEO -->
 
-        <video id="lightbox-video" controls muted loop playsinline></video>
+        <video id="lightbox-video" controls muted loop playsinline preload="none"></video>
 
         <!-- INFORMATION OVERLAY -->
 
