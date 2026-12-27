@@ -19,8 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check FFmpeg
-        run: ffmpeg -version
+      - name: Install FFmpeg from Ubuntu packages if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
       - name: Create lightweight previews from originals
         env:
           PREVIEW_EXPORT: '1'
