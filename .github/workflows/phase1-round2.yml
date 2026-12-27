@@ -1,0 +1,129 @@
+name: Phase 1 round 2 graphic media and verification
+on:
+  push:
+    branches: [performance/abilitiesads-phase1-20261227]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graphics:
+    name: Generate graphic previews (${{ matrix.asset }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [001.gif, 004.gif, 023.gif, 048.gif, stills]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow with WebP animation support
+        run: |
+          if ! /usr/bin/python3 -c "from PIL import features; assert features.check('webp')"; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends python3-pil
+          fi
+      - name: Convert original media into smaller derivatives
+        env:
+          ASSET: ${{ matrix.asset }}
+          PREVIEW_EXPORT: '1'
+        run: |
+          if [[ "$ASSET" == stills ]]; then
+            for asset in 005.webp 006.webp 017.webp 018.webp; do /usr/bin/python3 script/generate-graphic-preview.py "$asset"; done
+          else
+            /usr/bin/python3 script/generate-graphic-preview.py "$ASSET"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphic-preview-${{ matrix.asset }}
+          path: Graphicdesign/previews/*.webp
+          if-no-files-found: error
+          retention-days: 14
+  smoke:
+    name: Browser functional tests (mobile and desktop)
+    needs: graphics
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: graphic-preview-*
+          merge-multiple: true
+          path: Graphicdesign/previews/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Structural checks
+        run: |
+          node script/verify-phase1.mjs
+          node --check script/Graphic-Design.js
+          test -f Graphicdesign/previews/001.webp
+      - name: Test real browser interactions
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.58.2
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_PATH"
+          python3 -m http.server 8765 >/tmp/phase1-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node script/verify-browser-phase1.mjs
+  compare:
+    name: Paired Lighthouse (${{ matrix.device }}, three trials per page)
+    needs: graphics
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: d5f32c9b7e0bd8b914af4723bcc9fcadd3abb99e
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: graphic-preview-*
+          merge-multiple: true
+          path: candidate/Graphicdesign/previews/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse CI
+        run: npm install --global @lhci/cli@0.16.x
+      - name: Write common lab configuration
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          const settings={chromeFlags:'--no-sandbox --headless'};
+          if(process.env.DEVICE==='desktop') Object.assign(settings,{formFactor:'desktop',screenEmulation:{mobile:false,width:1350,height:940,deviceScaleFactor:1,disabled:false},throttlingMethod:'simulate',throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1}});
+          const config={ci:{collect:{staticDistDir:'.',url:['http://localhost/Graphic-Design.html','http://localhost/Articles.html','http://localhost/addVideoAi.html','http://localhost/Photography.html'],numberOfRuns:3,settings}}};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/round2-lhci.json',JSON.stringify(config));
+          NODE
+      - name: Measure baseline checkout
+        working-directory: baseline
+        run: lhci collect --config="$RUNNER_TEMP/round2-lhci.json"
+      - name: Measure optimized checkout
+        working-directory: candidate
+        run: lhci collect --config="$RUNNER_TEMP/round2-lhci.json"
+      - name: Summarize repeated trials
+        if: always()
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: node candidate/script/report-round2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-round2-${{ matrix.device }}
+          path: |
+            baseline/.lighthouseci/
+            candidate/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
