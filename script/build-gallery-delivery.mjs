@@ -25,7 +25,8 @@ function pick(src, baseline, dir, edge, quality, limit) {
 const stats=[];
 html=html.replace(/<img\b[^>]*\bsrc="photo\/(?:previews\/|gallery\/)?(\d{3}\.webp)"[^>]*>/g,(tag,name)=>{
   const src='photo/'+name;
-  const old=tag.match(/\bsrc="([^"]+)"/)[1];
+  const current=tag.match(/\bsrc="([^"]+)"/)[1];
+  const old=current.includes('/gallery/')?(fs.existsSync('photo/previews/'+name)?'photo/previews/'+name:src):current;
   const preview=pick(src,old,'gallery',700,76,90000);
   const oldDisplay=fs.existsSync('photo/previews/'+name)&&read('photo/previews/'+name)<read(src)?'photo/previews/'+name:src;
   const display=pick(src,oldDisplay,'lightbox',1400,82,300000);
