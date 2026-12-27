@@ -5,7 +5,7 @@ body {
 }
 .info,
 .info a,
-.info h2 {
+.info h1 {
   font-size: 20px;
   color: #325e89;
 }
@@ -63,7 +63,7 @@ body {
   flex-wrap: wrap;
   margin-bottom: 30px;
 }
-.info h2 {
+.info h1 {
   margin: 20px;
 }
 .info a {

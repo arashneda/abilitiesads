@@ -200,3 +200,7 @@ body {
     transform: scale(0.8);
   }
 }
+
+/* Preserve the menu appearance while using a native accessible button. */
+button.hamburger { padding: 0; border: 0; background: transparent; }
+button.hamburger:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }

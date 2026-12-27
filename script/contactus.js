@@ -1,1 +1,30 @@
-const form=document.getElementById("contactForm"),toast=document.getElementById("toast");form.addEventListener("submit",async function(t){t.preventDefault();let o=new FormData(form);try{let s=await fetch(form.action,{method:"POST",body:o,headers:{Accept:"application/json"}});s.ok?(form.reset(),toast.classList.add("show"),setTimeout(()=>{toast.classList.remove("show")},3e3)):(toast.textContent="Error sending message ❌",toast.classList.add("show"),setTimeout(()=>{toast.classList.remove("show")},3e3))}catch(e){toast.textContent="Network error ❌",toast.classList.add("show"),setTimeout(()=>{toast.classList.remove("show")},3e3)}}),document.addEventListener("tidioChat-ready",function(){isMobile()&&window.tidioChatApi.on("open",function(){window.tidioChatApi.maximize()})});
+const form = document.getElementById("contactForm");
+const toast = document.getElementById("toast");
+const submit = document.getElementById("btn");
+let timer;
+function notify(message) {
+  clearTimeout(timer);
+  toast.textContent = message;
+  toast.classList.add("show");
+  timer = setTimeout(() => toast.classList.remove("show"), 3000);
+}
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  submit.disabled = true;
+  try {
+    const response = await fetch(form.action, {
+      method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
+    });
+    if (response.ok) {
+      form.reset();
+      notify("Message sent successfully ✔");
+    } else {
+      notify("Error sending message ❌");
+    }
+  } catch {
+    notify("Network error ❌");
+  } finally {
+    submit.disabled = false;
+  }
+});

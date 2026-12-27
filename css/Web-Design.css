@@ -14,7 +14,7 @@ body {
 }
 .info,
 .info a,
-.info h2,
+.info h1,
 .service-item h3 {
   color: #325e89;
 }
@@ -126,7 +126,7 @@ body {
   padding-bottom: 10px;
 }
 .info a,
-.info h2 {
+.info h1 {
   margin: 20px;
   font-size: 20px;
 }

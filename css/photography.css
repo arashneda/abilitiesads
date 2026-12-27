@@ -38,7 +38,7 @@ body {
   justify-content: center;
   flex-wrap: wrap;
 }
-.info h2 {
+.info h1 {
   color: #fefefe;
 }
 .info a {
@@ -122,7 +122,7 @@ body {
   padding-bottom: 10px;
 }
 .info a,
-.info h2 {
+.info h1 {
   margin: 20px;
   font-size: 20px;
 }

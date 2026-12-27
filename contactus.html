@@ -13,9 +13,21 @@
   
   <link rel="stylesheet" href="./css/fonts-local.css">
   <link rel="stylesheet" href="./css/contactus.css" />
-  <title>Document</title>
+  <title>Contact Us | Abilities Ads</title>
   <link rel="stylesheet" href="./css/internal-navigation.css">
   
+  <meta name="description" content="Contact Abilities Ads to discuss your advertising, photography, graphic design, web design or AI video project.">
+  <link rel="canonical" href="https://abilitiesads.com/contactus.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Us | Abilities Ads">
+  <meta property="og:description" content="Contact Abilities Ads to discuss your advertising, photography, graphic design, web design or AI video project.">
+  <meta property="og:url" content="https://abilitiesads.com/contactus.html">
+  <meta property="og:site_name" content="Abilities Ads">
+  <meta property="og:image" content="https://abilitiesads.com/photo-resorces/Horizental.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Us | Abilities Ads">
+  <meta name="twitter:description" content="Contact Abilities Ads to discuss your advertising, photography, graphic design, web design or AI video project.">
+  <meta name="twitter:image" content="https://abilitiesads.com/photo-resorces/Horizental.webp">
 </head>
 
 <body class="internal-nav-page internal-nav-dark internal-nav-no-header">
@@ -55,12 +67,12 @@
     <a href="index.html">
       <img class="img" src="./photo-resorces/logo with final color.png" alt="logo" /></a>
     <form action="https://formspree.io/f/xjgdrekn" id="contactForm" method="Post">
-      <input type="text" name="firstname" id="Firsname" placeholder="First Name" required />
-      <input type="text" name="lastname" id="Lastname" placeholder="Last Name" required />
-      <input type="email" name="email" id="Email" placeholder="Email" required />
-      <input type="tel" name="phone" id="Phone" placeholder="Phone" required />
+      <input type="text" name="firstname" id="Firsname" aria-label="First name" autocomplete="given-name" placeholder="First Name" required />
+      <input type="text" name="lastname" id="Lastname" aria-label="Last name" autocomplete="family-name" placeholder="Last Name" required />
+      <input type="email" name="email" id="Email" aria-label="Email" autocomplete="email" placeholder="Email" required />
+      <input type="tel" name="phone" id="Phone" aria-label="Phone" autocomplete="tel" placeholder="Phone" required />
 
-      <textarea name="message" id="textarea" class="textarea" placeholder="Please send message for us"></textarea>
+      <textarea name="message" id="textarea" aria-label="Message" class="textarea" placeholder="Please send message for us"></textarea>
 
       <input type="submit" value="Send" id="btn" />
     </form>
@@ -68,7 +80,7 @@
     <div id="successMessage">Your message has been sent successfully ✔</div>
   </div>
 
-  <div id="toast">Message sent successfully ✔</div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="./script/contactus.js"></script>
 <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
