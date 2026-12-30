@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="راهنمای ساختار پرامپت تصویر: هدف، سوژه، ویژگی‌ها، محیط، نور، کادربندی، محدودیت‌ها و طراحی بریف همراه با تمرین عملی.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>معماری پرامپت تصویر؛ از ایده تا دستور ساختاریافته | Abilities Ads</title>
+<link rel="canonical" href="https://abilitiesads.com/article-image-prompt-architecture.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="معماری پرامپت تصویر؛ از ایده تا دستور ساختاریافته">
+<meta property="og:description" content="راهنمای ساختار پرامپت تصویر: هدف، سوژه، ویژگی‌ها، محیط، نور، کادربندی، محدودیت‌ها و طراحی بریف همراه با تمرین عملی.">
+<meta property="og:url" content="https://abilitiesads.com/article-image-prompt-architecture.html">
+<meta property="og:site_name" content="Abilities Ads">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="og:image" content="https://abilitiesads.com/article_photo/prompt-chapter-02-cover.webp">
+<meta property="og:image:alt" content="بطری عطر آبی تیره در سمت چپ پس‌زمینه سرمه‌ای">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="معماری پرامپت تصویر؛ از ایده تا دستور ساختاریافته">
+<meta name="twitter:description" content="راهنمای ساختار پرامپت تصویر: هدف، سوژه، ویژگی‌ها، محیط، نور، کادربندی، محدودیت‌ها و طراحی بریف همراه با تمرین عملی.">
+<meta name="twitter:image" content="https://abilitiesads.com/article_photo/prompt-chapter-02-cover.webp">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abilitiesads.com/article-image-prompt-architecture.html"
+  },
+  "headline": "معماری پرامپت تصویر؛ از ایده تا دستور ساختاریافته",
+  "description": "راهنمای ساختار پرامپت تصویر: هدف، سوژه، ویژگی‌ها، محیط، نور، کادربندی، محدودیت‌ها و طراحی بریف همراه با تمرین عملی.",
+  "image": [
+    "https://abilitiesads.com/article_photo/prompt-chapter-02-cover.webp",
+    "https://abilitiesads.com/article_photo/prompt-chapter-02-comparison.webp"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://abilitiesads.com/photo-resorces/Untitled-1.png"
+    }
+  },
+  "inLanguage": "fa-IR",
+  "articleSection": [
+    "مهندسی پرامپت تصویر",
+    "مقدماتی"
+  ],
+  "keywords": [
+    "مهندسی پرامپت تصویر",
+    "هوش مصنوعی",
+    "AI Image Prompt Engineering",
+    "مهندسی پرامپت · ساختار دستور · بریف تصویری"
+  ],
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30"
+}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/fonts-local.css">
+<link rel="stylesheet" href="./css/articles.css">
+<link rel="stylesheet" href="./css/internal-navigation.css">
+<link rel="preload" as="image" href="article_photo/mobile/prompt-chapter-02-cover.webp" media="(max-width: 768px)" fetchpriority="high">
+</head>
+<body class="article-page internal-nav-page">
+<div aria-hidden="true" class="reading-progress"><span id="readingProgress"></span></div>
+<header class="article-header">
+<a aria-label="Abilities Ads home" class="articles-brand" href="https://abilitiesads.com/">
+<img alt="Abilities Ads" src="./photo-resorces/Untitled-1.png" width="1193" height="1195"/>
+</a>
+<button aria-controls="internalNavPanel" aria-expanded="false" aria-label="Open navigation menu" class="internal-nav-toggle" id="internalNavToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+</header>
+<button aria-hidden="true" aria-label="Close navigation menu" class="internal-nav-overlay" id="internalNavOverlay" tabindex="-1" type="button"></button>
+<aside aria-hidden="true" aria-label="Main navigation" class="internal-nav-panel" id="internalNavPanel" inert="" tabindex="-1">
+<nav aria-label="Main navigation">
+<ul class="internal-nav-list">
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./index.html">Home</a></div></li>
+<li class="internal-nav-item" data-submenu-group="services">
+<div class="internal-nav-row">
+<a class="internal-nav-link" data-nav-link="" data-nav-section="services" href="./Services.html">Services</a>
+<button aria-controls="internalServicesSubmenu" aria-expanded="false" aria-label="Toggle Services submenu" class="internal-nav-submenu-toggle" type="button"><span aria-hidden="true" class="internal-nav-chevron"></span></button>
+</div>
+<div aria-hidden="true" class="internal-nav-submenu" id="internalServicesSubmenu" inert="">
+<a data-nav-link="" href="./Photography.html">Photography</a>
+<a data-nav-link="" href="./Graphic-Design.html">Graphic Design</a>
+<a data-nav-link="" href="./Web-Design.html">Web Design</a>
+<a data-nav-link="" href="./addVideoAi.html">Ads Video &amp; AI</a>
+</div>
+</li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" data-nav-section="articles" href="./Articles.html">Articles</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./aboutus.html">About Us</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./contactus.html">Contact Us</a></div></li>
+</ul>
+</nav>
+</aside>
+
+<main class="article-shell">
+<article class="article-content">
+<header class="article-hero">
+<div class="article-title-row"><a aria-label="بازگشت به مقالات" class="article-back" href="./Articles.html"><i aria-hidden="true" class="site-nav-arrow"></i></a><h1>معماری پرامپت تصویر؛ از ایده تا دستور ساختاریافته</h1><span class="article-title-spacer" aria-hidden="true"></span></div>
+<p class="article-deck">فصل دوم | طراحی شرح تصویری دقیق، مدیریت اولویت‌ها و تبدیل بریف به پرامپت قابل ارزیابی</p>
+<figure class="article-hero-image"><picture data-image="hero"><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-02-cover.webp"><img alt="بطری عطر آبی تیره در سمت چپ پس‌زمینه سرمه‌ای" decoding="async" fetchpriority="high" src="article_photo/prompt-chapter-02-cover.webp" width="561" height="281"></picture></figure>
+<p class="image-note">تصویر اصلی: نمونه آموزشی اختصاصی تولیدشده با هوش مصنوعی.</p>
+</header>
+<div class="article-layout">
+<aside class="article-sidebar" aria-label="فهرست مطالب"><p class="toc-heading">در این مقاله</p><nav id="articleToc" aria-label="بخش‌های مقاله"><a href="#section-1">۱. اهداف یادگیری</a>
+<a href="#section-2">۲. بریف: پرامپت قبل از پرامپت</a>
+<a href="#section-3">۳. لایه‌های معماری پیشنهادی</a>
+<a href="#section-4">۴. سوژه و ویژگی‌های قابل مشاهده</a>
+<a href="#section-5">۵. کنش، محیط و زمان</a>
+<a href="#section-6">۶. روابط چند شیء و رفع ابهام</a>
+<a href="#section-7">۷. نمونه معماری یک تصویر تبلیغاتی</a>
+<a href="#section-8">۸. محدودیت‌های مثبت و منفی</a>
+<a href="#section-9">۹. تعارض‌ها و نقش تنظیمات</a>
+<a href="#section-10">۱۰. بازنویسی هدفمند و ثبت نسخه</a>
+<a href="#section-11">۱۱. تمرین‌ها و پروژه عملی</a>
+<a href="#section-12">۱۲. خودارزیابی و چک‌لیست</a>
+<a href="#section-13">۱۳. واژه‌نامه و مسیر بعدی</a>
+<a href="#section-14">منابع علمی و فنی</a></nav></aside>
+<div class="article-body" dir="rtl"><section id="section-1" class="article-section"><h2>۱. اهداف یادگیری</h2>
+<p>پس از مطالعه این فصل می‌توانید یک بریف تبلیغاتی را به سوژه، ویژگی‌ها، عمل، محیط، ترکیب‌بندی، رسانه، نور و محدودیت تجزیه کنید؛ تفاوت ویژگی بصری و قضاوت ذهنی را تشخیص دهید؛ روابط بین چند شیء را دقیق بیان کنید و از تناقض‌های پرامپت جلوگیری کنید. پیش‌نیاز فصل، چرخه تولید و ارزیابی معرفی‌شده در فصل اول است.</p>
+<p>ساختار پیشنهادی ما دستور اجباری یک مدل نیست. مستندات Midjourney، OpenAI و Gemini در بسیاری از عناصر مانند سوژه، محیط، سبک و نور اشتراک دارند، اما نحوه پردازش زبان و محدودیت‌ها متفاوت است [۱–۳]. بنابراین ساختار را به عنوان الگوی تفکر یاد می‌گیریم؛ سپس بسته به مدل، آن را به زبان طبیعی یا قالب مورد نیاز تبدیل می‌کنیم.</p>
+</section>
+<section id="section-2" class="article-section"><h2>۲. بریف: پرامپت قبل از پرامپت</h2>
+<p>فرض کنید مشتری می‌خواهد تصویر یک عطر آبی تیره در کمپین آنلاین استفاده شود. &#171;عطر لوکس&#187; به تنهایی اطلاعاتی درباره شکل بطری، مخاطب، فضای خالی متن، برند یا محدودیت‌ها نمی‌دهد. بریف باید ابتدا کاربرد و مخاطب، سپس پیام، سوژه و الزامات را تعیین کند. اگر بطری محصول واقعی است، توصیف متنی جانشین عکس مرجع مجاز نمی‌شود. اگر نمونه مفهوم‌پردازی است، می‌توان از بطری فرضی استفاده کرد و آن را به عنوان طراحی اولیه نام‌گذاری کرد.</p>
+<p>یک بریف خوب محدودیت‌های تحویل را نیز مشخص می‌کند: نسبت افقی برای صفحه وب، امکان برش عمودی برای موبایل، عدم استفاده از متن تولیدشده، نور قابل تشخیص، یک بطری بدون ادعای ساختگی. این شرایط به عنوان معیار موفقیت ثبت می‌شوند، نه صرفاً بخشی از متن پرامپت.</p>
+</section>
+<section id="section-3" class="article-section"><h2>۳. لایه‌های معماری پیشنهادی</h2>
+<ul>
+<li>هدف (Purpose): تصویر کجا و برای چه کاری استفاده می‌شود؟</li>
+<li>سوژه (Subject): چه چیزی محور تصویر است؟</li>
+<li>ویژگی‌ها (Attributes): جنس، رنگ، شکل، اندازه نسبی، وضعیت.</li>
+<li>عمل (Action): چه اتفاقی می‌افتد؟</li>
+<li>محیط (Setting): سوژه در کدام فضای مکانی یا زمانی است؟</li>
+<li>ترکیب‌بندی (Composition): جای سوژه، اندازه کادر و فضای خالی.</li>
+<li>رسانه و سبک (Medium &amp; Style): عکس، تصویرسازی، رندر یا ترکیبی روشن.</li>
+<li>نور و رنگ (Lighting &amp; Color): جهت، کیفیت و پالت.</li>
+<li>محدودیت (Constraint): چه چیزی باید حفظ شود یا اضافه نشود؟</li>
+<li>تنظیمات (Settings): نسبت ابعاد، ابعاد خروجی و گزینه‌های پشتیبانی‌شده در ابزار.</li>
+</ul>
+<p>ترتیب بالا یک قرارداد آموزشی است؛ تضمینی نیست که کلمات اول همیشه وزن بیشتری داشته باشند. هدف آن اطمینان از پوشش اجزای لازم و رفع تناقض است. برخی ابزارها تنظیمات را جدا از متن دریافت می‌کنند. در این صورت نوشتن نسبت داخل پرامپت می‌تواند مفید باشد اما جای تنظیم واقعی را نمی‌گیرد.</p>
+</section>
+<section id="section-4" class="article-section"><h2>۴. سوژه و ویژگی‌های قابل مشاهده</h2>
+<p>هنگام تعریف سوژه، نام عام را به نام مشخص تبدیل کنید: &#171;بطری عطر&#187; به &#171;یک بطری عطر شیشه‌ای مستطیلی آبی تیره با درپوش فلزی مات&#187;. عبارت &#171;جذاب&#187; ویژگی قابل مشاهده نیست؛ می‌تواند برای افراد مختلف معانی متفاوت داشته باشد. به جای &#171;بسیار لوکس&#187; می‌توان سطح شیشه صاف، انعکاس کنترل‌شده، پس‌زمینه خلوت و شالوده سنگی را توصیف کرد. مفهوم لوکس نتیجه یک قرارداد فرهنگی و تصویری است، نه تضمین یک جنس یا رنگ.</p>
+<p>ویژگی‌های غیرضروری آزادی مدل را کاهش می‌دهند و ممکن است مهم‌ترین بخش در میان جزئیات گم شود. اگر از نظر بریف درپوش مهم است، آن را مشخص و نتیجه را جداگانه بررسی کنید. اگر تعداد خطوط انعکاس اهمیتی ندارد، به مدل اجازه انتخاب بدهید. اولویت‌ها را به دو گروه ضروری و ترجیحی تقسیم کنید.</p>
+</section>
+<section id="section-5" class="article-section"><h2>۵. کنش، محیط و زمان</h2>
+<p>کنش ارتباط مستقیم بین سوژه و بیننده ایجاد می‌کند. &#171;فردی در حال نوشیدن قهوه&#187; با &#171;فردی فنجان را در دست گرفته و به پنجره نگاه می‌کند&#187; متفاوت است. هر دو تصویر از یک فرد و فنجان ساخته می‌شود اما معنای صحنه تغییر می‌کند. برای تصویر ثابت، لحظه‌ای قابل نمایش انتخاب کنید: &#171;قطره آب در لحظه برخورد با سطح&#187; واضح‌تر از &#171;احساس حرکت سریع و هیجان‌انگیز&#187; است.</p>
+<p>محیط همچنین منبع اطلاعات و نور است. فضای استودیویی بسته، کافه صبحگاهی و خیابان بارانی سه بافت مختلف می‌سازند. اگر جزئیات محیط در پس‌زمینه باید محو باشد، این موضوع را با ساختار تصویر مشخص کنید. مشخص کردن مکان واقعی خاص زمانی ضروری است که تصویر قرار است نمایانگر آن مکان باشد؛ در چنین حالتی باید تطابق بصری را با مرجع معتبر بررسی کرد.</p>
+</section>
+<section id="section-6" class="article-section"><h2>۶. روابط چند شیء و رفع ابهام</h2>
+<p>در توصیف چند شیء، ترکیب ویژگی‌ها و روابط را روشن کنید. &#171;دو فنجان سفید و آبی روی میز&#187; می‌تواند برای مدل به دو فنجان دورنگ تعبیر شود. بهتر است بگویید یک فنجان سفید در سمت چپ تصویر و یک فنجان آبی در سمت راست، هر کدام روی میز چوبی، هیچ فنجان اضافی. بهتر است یک ویژگی متصل به اسم خودش نوشته شود. در GenEval پژوهشگران ترکیب ویژگی‌ها و روابط مکانی را از ابعاد ارزیابی معرفی کرده‌اند [۴]. مدل‌ها در این موارد ممکن است خطا کنند، حتی وقتی ظاهر کلی قانع‌کننده است.</p>
+<p>جهت راست و چپ باید از دید بیننده یا از دید سوژه مشخص باشد. مثلاً &#171;سمت راست کادر از نگاه بیننده&#187; در طراحی بنر واضح‌تر است. اگر عنصر در لایه جلو یا پشت قرار دارد، نام هر دو عنصر را ذکر کنید. &#171;شاخه‌ای پشت بطری، بدون پوشاندن بطری&#187; به مدل می‌گوید رابطه مهم چیست؛ آن را تضمین نمی‌کند.</p>
+</section>
+<section id="section-7" class="article-section"><h2>۷. نمونه معماری یک تصویر تبلیغاتی</h2>
+<figure class="article-figure"><picture><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-02-comparison.webp"><img src="article_photo/prompt-chapter-02-comparison.webp" width="1122" height="281" alt="بطری عطر بر پایه روشن در کنار بطری آبی با فضای خالی سمت راست" loading="lazy" decoding="async"></picture><figcaption>بطری عطر بر پایه روشن در کنار بطری آبی با فضای خالی سمت راست — تصویر توضیحی تولیدشده با هوش مصنوعی برای این مجموعه؛ نمونه مستقل آزمایش کنترل‌شده نیست.</figcaption></figure>
+<div class="concept-note"><strong>پرامپت فارسی:</strong> یک عکس تبلیغاتی افقی برای عطر فرضی، بطری مستطیلی شیشه‌ای آبی تیره با درپوش فلزی مات روی پایه سنگی در یک سوم چپ کادر از دید بیننده. نور نرم استودیویی از چپ و بازتاب کنترل‌شده روی شیشه، پس‌زمینه سرمه‌ای ساده با فضای خالی پیوسته در سمت راست برای تیتر، بدون نوشته و لوگو. بطری واضح و کامل در تصویر.</div>
+<div class="concept-note" dir="ltr" lang="en" style="text-align:left;overflow-wrap:anywhere"><strong>English prompt:</strong> A horizontal advertising photograph for a fictional perfume. A rectangular dark-blue glass bottle with a matte metal cap sits on a stone plinth in the left third of the frame from the viewer&#39;s perspective. Soft studio light from the left, controlled glass reflections, plain navy background with continuous negative space on the right for headline placement. No lettering or logo. Keep the whole bottle sharp and fully visible.</div>
+<p>این نمونه از یک ترجیح نامشخص به چند معیار روشن می‌رسد. می‌توان تصویر را از نظر نبود لوگو، موقعیت بطری، خوانایی شکل، رنگ و فضای متن کنترل کرد. اگر مدل بطری را وسط قرار داد، به جای تغییر دادن نور و جنس، فقط موقعیت را اصلاح کنید. تصویر نمونه در این فصل توضیح بصری است، نه نتیجه ثبت‌شده دو آزمایش با Seed ثابت.</p>
+</section>
+<section id="section-8" class="article-section"><h2>۸. محدودیت‌های مثبت و منفی</h2>
+<p>محدودیت مثبت مشخص می‌کند چه چیزی باید دیده شود؛ &#171;پس‌زمینه یکدست و بدون اجسام&#187; نسبت به فهرست طویلی از اجسام ناخواسته روشن‌تر است. محدودیت منفی مشخص می‌کند چه چیزی لازم نیست یا نباید تغییر کند. برخی مدل‌ها فیلد Negative Prompt دارند و برخی با زبان طبیعی محدودیت را دریافت می‌کنند. Hugging Face Diffusers توضیح می‌دهد در خط‌لوله‌های پشتیبانی‌شده، ورودی منفی برای هدایت دور از ویژگی‌های نامطلوب به کار می‌رود [۵]. این روش برای همه مدل‌ها و همه تنظیمات یکسان نیست.</p>
+<p>اگر حجم زیادی از کلمات منفی اضافه کنید، ممکن است نتیجه مطابق انتظار نشود یا توجه به خواسته اصلی کاهش یابد. برای مثال، در یک محیط شهری &#171;خیابان خالی&#187; تعریف مثبت وضعیت است. &#171;بدون آدم، بدون ماشین، بدون اتوبوس، بدون دوچرخه&#187; می‌تواند زمانی مفید باشد که این موارد واقعاً حیاتی باشند؛ اما لازم نیست تمام اشیاء جهان را منع کنیم.</p>
+</section>
+<section id="section-9" class="article-section"><h2>۹. تعارض‌ها و نقش تنظیمات</h2>
+<p>&#171;نمای بسته از تمام ساختمان همراه با فضای زیاد اطراف&#187; می‌تواند از نظر کادربندی مبهم باشد. &#171;نور سخت و سایه‌های بدون مرز&#187; نیز دو ویژگی متفاوت را ترکیب می‌کند. &#171;عمق میدان بسیار کم و همه اجزای دور و نزدیک شارپ&#187; در عکاسی واقعی با شرایط معمول سازگار نیست، اگرچه ممکن است یک تصویر ترکیبی ساختگی چنین نمایی داشته باشد. هنگام مشاهده تعارض، هدف بالاتر را انتخاب کنید و دستور دیگر را تغییر دهید.</p>
+<p>نسبت ابعاد با رزولوشن فرق دارد. نسبت ۴:۵ فقط نسبت عرض به ارتفاع است و اندازه پیکسل را تعیین نمی‌کند. اگر سامانه اندازه مشخص را پشتیبانی نکرد، می‌توان پس از تولید، برش یا گسترش کنترل‌شده انجام داد. عددهایی مانند 8K در متن پرامپت الزاماً ابعاد واقعی فایل را افزایش نمی‌دهند. کیفیت واقعی را از وضوح فایل، سلامت جزئیات، نویز و قابل استفاده بودن بررسی کنید.</p>
+</section>
+<section id="section-10" class="article-section"><h2>۱۰. بازنویسی هدفمند و ثبت نسخه</h2>
+<p>نسخه صفر بریف است؛ نسخه یک پرامپت پایه. بعد از هر خروجی، نقص را به یک لایه نسبت دهید. اگر پس‌زمینه شلوغ است، محیط یا محدودیت را اصلاح کنید؛ اگر بطری ناقص است، کادر را بازبینی کنید؛ اگر متن بی‌معنی ظاهر شده، قید عدم وجود نوشته را اضافه کنید. نگه داشتن شماره نسخه کمک می‌کند اصلاح مؤثر را از اصلاح غیرضروری تشخیص دهید. اگر ابزار ویژگی Seed یا مرجع ندارد، چند تولید مستقل انجام دهید و از آنچه تصادفی است به عنوان اثر قطعی پرامپت یاد نکنید.</p>
+</section>
+<section id="section-11" class="article-section"><h2>۱۱. تمرین‌ها و پروژه عملی</h2>
+<ul>
+<li>تمرین ۱: پرامپت &#171;یک عکس حرفه‌ای از ساعت&#187; را به پنج ویژگی قابل مشاهده تبدیل کنید.</li>
+<li>تمرین ۲: بریف یک کارت معرفی گل‌فروشی را با کاربرد، پیام و استاندارد پذیرش بنویسید.</li>
+<li>تمرین ۳: دو شیء با رنگ مشخص و جای مشخص توصیف کنید. خروجی را از نظر نسبت دادن رنگ بررسی کنید.</li>
+<li>تمرین ۴: برای همان بریف، یک پرامپت کوتاه و یک پرامپت ساختاریافته تهیه کنید و سه نمونه از هر کدام بسازید.</li>
+<li>تمرین ۵: سه تعارض در درخواست‌های تصویری بنویسید و آن‌ها را با انتخاب اولویت برطرف کنید.</li>
+<li>تمرین ۶: نسخه مثبت یک محدودیت طولانی منفی را بازنویسی کنید.</li>
+<li>تمرین ۷: یک تصویر را برای کادر افقی و عمودی از نو طراحی کنید، نه صرفاً تغییر ابعاد.</li>
+<li>تمرین ۸: پرامپت نسخه‌های متوالی را کنار خروجی و دلیل تغییر ذخیره کنید و معیارهای ثابت امتیازدهی کنید.</li>
+</ul>
+<p>پروژه: یک محصول فرضی با هویت بصری مشخص انتخاب کنید و دو تصویر برای صفحه اول وب‌سایت و صفحه جزئیات محصول طراحی کنید. بریف، معماری پرامپت، نسخه فارسی و انگلیسی، خروجی‌های اولیه، اصلاحات و نتیجه منتخب را تحویل دهید. محصول اصلی باید در هر دو تصویر مشخص و قابل تشخیص باشد.</p>
+</section>
+<section id="section-12" class="article-section"><h2>۱۲. خودارزیابی و چک‌لیست</h2>
+<p>سؤال: &#171;نور زیبا&#187; را چگونه عملیاتی می‌کنید؟ پاسخ: کیفیت، جهت و اگر مهم است شدت نسبی نور را بیان می‌کنیم. سؤال: آیا نسبت ۱۶:۹ همان رزولوشن است؟ پاسخ: خیر، نسبت فقط رابطه عرض و ارتفاع را توصیف می‌کند. سؤال: اگر سوژه به سمت نادرست رفت چه کنیم؟ پاسخ: جهت را از دید بیننده و جای سوژه را با مرجع مکانی مشخص بازنویسی می‌کنیم و نتیجه را بررسی می‌کنیم.</p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">کاربرد پیش از ویژگی‌های ظاهری مشخص شده است.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">سوژه و ویژگی‌های ضروری از ترجیحی جدا هستند.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">روابط مکانی از دید بیننده روشن است.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">نور و ترکیب‌بندی تضاد غیرضروری ندارند.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">محدودیت مثبت و منفی از قابلیت ابزار جدا شده‌اند.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">تنظیمات فایل و معیارهای موفقیت مستقل کنترل شده‌اند.</label></p>
+</section>
+<section id="section-13" class="article-section"><h2>۱۳. واژه‌نامه و مسیر بعدی</h2>
+<p>بریف (Brief): مشخصات نیاز و تحویل؛ ویژگی (Attribute): خاصیت قابل مشاهده؛ ترکیب ویژگی‌ها (Attribute Binding): اتصال درست خاصیت به شیء؛ قید (Constraint): شرط لازم؛ فضای منفی (Negative Space): بخش کم‌جزئیات اطراف سوژه؛ نسبت ابعاد (Aspect Ratio): نسبت عرض به ارتفاع.</p>
+<p>در فصل بعد، رسانه و سبک را مستقل از سوژه بررسی می‌کنیم تا هنرجو بتواند برای یک محتوای ثابت روش‌های بیان بصری مختلف طراحی کند.</p>
+</section>
+<section id="section-14" class="article-section"><h2>منابع علمی و فنی</h2>
+<ol>
+<li>[۱] OpenAI Academy. Creating images with ChatGPT. — <a href="https://openai.com/academy/image-generation/" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۲] Midjourney Documentation. Prompt Basics. — <a href="https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۳] Google Cloud. Gemini image generation best practices. — <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۴] Ghosh et al. (2023). GenEval. — <a href="https://arxiv.org/abs/2310.11513" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۵] Hugging Face Diffusers. Text-to-image. — <a href="https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+</ol>
+</section>
+<div class="concept-note"><a href="article-image-prompt-fundamentals.html">فصل قبل: مبانی تولید تصویر</a> <p><a href="article-image-prompt-visual-styles.html">فصل بعد: سبک‌ها و رسانه‌ها</a></p><a href="./Articles.html">فهرست مقالات</a></div>
+<p class="article-endmark">— پایان فصل 2 —</p>
+</div></div></article></main>
+<footer class="articles-footer">
+<span>© Abilities Ads</span>
+<a href="https://abilitiesads.com/Articles.html">همهٔ مقالات</a>
+</footer>
+<script defer="" src="./script/article.js"></script>
+<button aria-hidden="true" aria-label="Back to top" class="internal-nav-back-to-top" id="internalNavBackToTop" tabindex="-1" type="button"><i aria-hidden="true" class="site-nav-arrow"></i></button>
+<script defer="" src="./script/internal-navigation.js"></script>
+</body>
+</html>

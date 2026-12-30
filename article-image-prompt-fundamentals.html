@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="آموزش مقدماتی تولید تصویر با هوش مصنوعی؛ از شناخت مدل مولد و تعریف هدف تا نوشتن، اصلاح و ارزیابی پرامپت همراه با تمرین و پروژه.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>مقدمه‌ای بر مهندسی پرامپت تولید تصویر با هوش مصنوعی | Abilities Ads</title>
+<link rel="canonical" href="https://abilitiesads.com/article-image-prompt-fundamentals.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="مقدمه‌ای بر مهندسی پرامپت تولید تصویر با هوش مصنوعی">
+<meta property="og:description" content="آموزش مقدماتی تولید تصویر با هوش مصنوعی؛ از شناخت مدل مولد و تعریف هدف تا نوشتن، اصلاح و ارزیابی پرامپت همراه با تمرین و پروژه.">
+<meta property="og:url" content="https://abilitiesads.com/article-image-prompt-fundamentals.html">
+<meta property="og:site_name" content="Abilities Ads">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="og:image" content="https://abilitiesads.com/article_photo/prompt-chapter-01-cover.webp">
+<meta property="og:image:alt" content="فنجان سرامیکی در آشپزخانه با نور طبیعی">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مقدمه‌ای بر مهندسی پرامپت تولید تصویر با هوش مصنوعی">
+<meta name="twitter:description" content="آموزش مقدماتی تولید تصویر با هوش مصنوعی؛ از شناخت مدل مولد و تعریف هدف تا نوشتن، اصلاح و ارزیابی پرامپت همراه با تمرین و پروژه.">
+<meta name="twitter:image" content="https://abilitiesads.com/article_photo/prompt-chapter-01-cover.webp">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abilitiesads.com/article-image-prompt-fundamentals.html"
+  },
+  "headline": "مقدمه‌ای بر مهندسی پرامپت تولید تصویر با هوش مصنوعی",
+  "description": "آموزش مقدماتی تولید تصویر با هوش مصنوعی؛ از شناخت مدل مولد و تعریف هدف تا نوشتن، اصلاح و ارزیابی پرامپت همراه با تمرین و پروژه.",
+  "image": [
+    "https://abilitiesads.com/article_photo/prompt-chapter-01-cover.webp",
+    "https://abilitiesads.com/article_photo/prompt-chapter-01-comparison.webp"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://abilitiesads.com/photo-resorces/Untitled-1.png"
+    }
+  },
+  "inLanguage": "fa-IR",
+  "articleSection": [
+    "مهندسی پرامپت تصویر",
+    "مقدماتی"
+  ],
+  "keywords": [
+    "مهندسی پرامپت تصویر",
+    "هوش مصنوعی",
+    "AI Image Prompt Engineering",
+    "هوش مصنوعی مولد · مهندسی پرامپت · مبانی تولید تصویر"
+  ],
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30"
+}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/fonts-local.css">
+<link rel="stylesheet" href="./css/articles.css">
+<link rel="stylesheet" href="./css/internal-navigation.css">
+<link rel="preload" as="image" href="article_photo/mobile/prompt-chapter-01-cover.webp" media="(max-width: 768px)" fetchpriority="high">
+</head>
+<body class="article-page internal-nav-page">
+<div aria-hidden="true" class="reading-progress"><span id="readingProgress"></span></div>
+<header class="article-header">
+<a aria-label="Abilities Ads home" class="articles-brand" href="https://abilitiesads.com/">
+<img alt="Abilities Ads" src="./photo-resorces/Untitled-1.png" width="1193" height="1195"/>
+</a>
+<button aria-controls="internalNavPanel" aria-expanded="false" aria-label="Open navigation menu" class="internal-nav-toggle" id="internalNavToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+</header>
+<button aria-hidden="true" aria-label="Close navigation menu" class="internal-nav-overlay" id="internalNavOverlay" tabindex="-1" type="button"></button>
+<aside aria-hidden="true" aria-label="Main navigation" class="internal-nav-panel" id="internalNavPanel" inert="" tabindex="-1">
+<nav aria-label="Main navigation">
+<ul class="internal-nav-list">
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./index.html">Home</a></div></li>
+<li class="internal-nav-item" data-submenu-group="services">
+<div class="internal-nav-row">
+<a class="internal-nav-link" data-nav-link="" data-nav-section="services" href="./Services.html">Services</a>
+<button aria-controls="internalServicesSubmenu" aria-expanded="false" aria-label="Toggle Services submenu" class="internal-nav-submenu-toggle" type="button"><span aria-hidden="true" class="internal-nav-chevron"></span></button>
+</div>
+<div aria-hidden="true" class="internal-nav-submenu" id="internalServicesSubmenu" inert="">
+<a data-nav-link="" href="./Photography.html">Photography</a>
+<a data-nav-link="" href="./Graphic-Design.html">Graphic Design</a>
+<a data-nav-link="" href="./Web-Design.html">Web Design</a>
+<a data-nav-link="" href="./addVideoAi.html">Ads Video &amp; AI</a>
+</div>
+</li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" data-nav-section="articles" href="./Articles.html">Articles</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./aboutus.html">About Us</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./contactus.html">Contact Us</a></div></li>
+</ul>
+</nav>
+</aside>
+
+<main class="article-shell">
+<article class="article-content">
+<header class="article-hero">
+<div class="article-title-row"><a aria-label="بازگشت به مقالات" class="article-back" href="./Articles.html"><i aria-hidden="true" class="site-nav-arrow"></i></a><h1>مقدمه‌ای بر مهندسی پرامپت تولید تصویر با هوش مصنوعی</h1><span class="article-title-spacer" aria-hidden="true"></span></div>
+<p class="article-deck">فصل اول | از شناخت مدل مولد تا اولین فرایند حرفه‌ای تولید و ارزیابی تصویر</p>
+<figure class="article-hero-image"><picture data-image="hero"><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-01-cover.webp"><img alt="فنجان سرامیکی در آشپزخانه با نور طبیعی" decoding="async" fetchpriority="high" src="article_photo/prompt-chapter-01-cover.webp" width="561" height="280"></picture></figure>
+<p class="image-note">تصویر اصلی: نمونه آموزشی اختصاصی تولیدشده با هوش مصنوعی.</p>
+</header>
+<div class="article-layout">
+<aside class="article-sidebar" aria-label="فهرست مطالب"><p class="toc-heading">در این مقاله</p><nav id="articleToc" aria-label="بخش‌های مقاله"><a href="#section-1">۱. اهداف یادگیری و مسیر مطالعه</a>
+<a href="#section-2">۲. مسئله‌ای که حل می‌کنیم</a>
+<a href="#section-3">۳. پرامپت و مهندسی پرامپت</a>
+<a href="#section-4">۴. جست‌وجو، تولید و ویرایش یکسان نیستند</a>
+<a href="#section-5">۵. مدل مولد چگونه از متن به تصویر می‌رسد؟</a>
+<a href="#section-6">۶. نمایش عملی تفاوت توصیف ساده و هدفمند</a>
+<a href="#section-7">۷. پنج پرسش پیش از نوشتن</a>
+<a href="#section-8">۸. چرخه عملی تولید نخستین تصویر</a>
+<a href="#section-9">۹. چگونه ارزیابی کنیم؟</a>
+<a href="#section-10">۱۰. تمرین‌های عملی و پروژه</a>
+<a href="#section-11">۱۱. خودارزیابی و راهنمای پاسخ</a>
+<a href="#section-12">۱۲. چک‌لیست مهارتی</a>
+<a href="#section-13">۱۳. واژه‌نامه و جمع‌بندی</a>
+<a href="#section-14">منابع علمی و فنی</a></nav></aside>
+<div class="article-body" dir="rtl"><section id="section-1" class="article-section"><h2>۱. اهداف یادگیری و مسیر مطالعه</h2>
+<p>در پایان این فصل باید بتوانید تفاوت درخواست ساده، شرح بصری و پرامپت مهندسی‌شده را توضیح دهید؛ نقش مدل و تصادفی‌بودن تولید را بشناسید؛ یک مسئله تصویری را به دستور قابل اجرا تبدیل کنید؛ چند خروجی را با معیار قابل اندازه‌گیری ارزیابی کنید و اصلاح هدفمند انجام دهید. هیچ پیش‌نیاز برنامه‌نویسی لازم نیست. آشنایی ابتدایی با عکس و کاربرد یک ابزار تولید تصویر کافی است.</p>
+<p>در این دوره &#171;مهندسی&#187; به معنای یافتن مجموعه‌ای از کلمات جادویی نیست؛ معنای آن تعریف مسئله، طراحی راه حل، آزمون، ثبت نتیجه و بازبینی است. هدف اول این است که به جای دنبال‌کردن تصاویر جذاب دیگران، بتوانیم مسیر تولید تصویر خود را بازسازی کنیم و بدانیم چرا تصمیمی گرفته‌ایم.</p>
+</section>
+<section id="section-2" class="article-section"><h2>۲. مسئله‌ای که حل می‌کنیم</h2>
+<p>فرض کنید برای صفحه فروش یک فروشگاه قهوه به تصویر نیاز داریم. مدیر می‌گوید یک عکس زیبا از فنجان قهوه بساز. زیبایی به تنهایی معیار کافی نیست: آیا فنجان باید محصول واقعی را نشان دهد؟ آیا تصویر برای بنر افقی است یا کارت موبایل؟ متن تبلیغ در چه محدوده‌ای قرار می‌گیرد؟ آیا حس آرامش صبحگاهی می‌خواهیم یا انرژی و سرعت؟ پاسخ هر پرسش می‌تواند ظاهر تصویر را تغییر دهد. اگر این پرسش‌ها پیش از تولید مطرح نشوند، حتی زیباترین نتیجه ممکن است برای هدف تجاری بی‌استفاده باشد.</p>
+<p>ابتدا نیاز را از راه‌حل جدا کنید. نیاز به تصویر فضای آرام برای معرفی یک قهوه است؛ راه‌حل ممکن است یک عکس ساده استودیویی، تصویرسازی یا صحنه‌ای در آشپزخانه باشد. مدل تصمیم نمی‌گیرد کدام گزینه از نظر برند درست است. طراح باید هدف را تعیین کند و سپس ابزار را به خدمت بگیرد. در کار آموزشی نیز بهتر است یک هدف کوچک و مشخص انتخاب شود تا بتوانیم نتیجه را ارزیابی کنیم.</p>
+</section>
+<section id="section-3" class="article-section"><h2>۳. پرامپت و مهندسی پرامپت</h2>
+<p>پرامپت (Prompt) ورودی زبانی یا چندرسانه‌ای است که به مدل در تولید یا ویرایش خروجی جهت می‌دهد. در تولید تصویر، عبارت &#171;یک فنجان سفید&#187; یک پرامپت است، اما تعیین جنس سرامیک، موقعیت آن روی میز، کیفیت نور، نسبت تصویر و هدف استفاده، دامنه تفسیر را محدود می‌کند. هیچ ساختار زبانی واحدی برای همه مدل‌ها وجود ندارد. برخی سامانه‌ها زبان طبیعی را ترجیح می‌دهند و برخی برای پارامترهای اجرایی نحو مخصوص خود را دارند.</p>
+<p>مهندسی پرامپت (Prompt Engineering) فرایند سیستماتیک تدوین، آزمون، اصلاح و ارزیابی همین ورودی است. این کار یک مهارت بین‌رشته‌ای است: زبان دقیق، مبانی تصویر، دانش محدودیت‌های ابزار و توانایی سنجش را ترکیب می‌کند. اگر پرامپت دقیق باشد اما مفهوم ترکیب‌بندی اشتباه تعریف شده باشد، امکان دارد خروجی زیبا ولی نامناسب باشد. اگر هدف درست انتخاب شده اما مدل توان کنترل دقیق آن را نداشته باشد، باید راه دیگری مانند ویرایش موضعی یا ابزار طراحی استفاده کرد.</p>
+<div class="concept-note">پرامپت باکیفیت الزاماً طولانی نیست؛ باید اطلاعات لازم و قابل مشاهده را منتقل کند.</div>
+</section>
+<section id="section-4" class="article-section"><h2>۴. جست‌وجو، تولید و ویرایش یکسان نیستند</h2>
+<p>موتور جست‌وجوی تصویر از منابع موجود نتیجه پیدا می‌کند. مدل مولد از نمایش‌های آموخته‌شده در فرایند آموزش برای ساخت نمونه استفاده می‌کند. این تفاوت به این معنا نیست که هر خروجی لزوماً از نظر مالکیت فکری بی‌مسئله است یا شباهت ناخواسته به آثار واقعی ندارد. تصویر تولیدشده را نباید سند وقوع یک رویداد دانست؛ حتی تصویر کاملاً واقع‌گرایانه می‌تواند غیرواقعی باشد.</p>
+<p>در Text-to-Image ورودی اصلی توصیف متنی است. در Image-to-Image یک تصویر نیز نقش راهنمای محتوا یا ساختار را دارد. ویرایش با پرامپت تغییر یک بخش از تصویر موجود را هدف می‌گیرد، نه لزوماً تولید یک تصویر کاملاً تازه. این سه کار از دید طراحی هدف متفاوت دارند. اگر محصول واقعی را باید دقیق نمایش دهید، تولید از متن به تنهایی راه مطمئنی برای حفظ ابعاد و جزئیات آن نیست. عکاسی واقعی یا استفاده از مرجع مجاز و سپس کنترل دقیق نتیجه انتخاب مسئولانه‌تری است.</p>
+</section>
+<section id="section-5" class="article-section"><h2>۵. مدل مولد چگونه از متن به تصویر می‌رسد؟</h2>
+<p>برای فهم مقدماتی، مدل مولد را مجموعه‌ای از روابط پارامتری تصور کنید که با دیدن داده‌ها، الگوهای آماری بین توصیف و ویژگی‌های تصویر را می‌آموزد. نمایش عددی متن به مدل کمک می‌کند ارتباط‌هایی مانند &#171;فنجان&#187;، &#171;چوب&#187; و &#171;نور پنجره&#187; را تشخیص دهد. در بسیاری از مدل‌های انتشار، فرایند تولید با یک نمایش پرنویز آغاز می‌شود و چندین مرحله به سمت نمونه سازگارتر با شرط متنی حرکت می‌کند. مقاله Rombach و همکاران نشان می‌دهد این فرایند می‌تواند در فضای نهفته تصویر انجام شود [۱]. این توضیح درباره خانواده مدل‌های انتشار است؛ همه مدل‌های تصویر معماری یکسان ندارند.</p>
+<p>این مدل‌ها جهان فیزیکی را به همان شیوه انسان تجربه نمی‌کنند. آن‌ها ممکن است الگوهای رایج عکاسی از اشیاء را خوب بازنمایی کنند، اما در شمارش دقیق، روابط فضایی پیچیده، هندسه و نوشتار طولانی اشتباه کنند. همچنین نور، سایه و بازتاب گاهی از نظر فیزیکی سازگار نیستند. پژوهش GenEval نشان داده است که سنجش حضور، تعداد، رنگ و موقعیت اشیاء می‌تواند ضعف‌هایی را آشکار کند که زیبایی کلی تصویر پنهان می‌کند [۲].</p>
+<p>وقتی با یک خروجی حیرت‌انگیز مواجه می‌شوید، نتیجه نگیرید که مدل دستور را حتماً فهمیده است. وقتی خروجی ضعیف است نیز لزوماً پرامپت بد نیست؛ محدودیت مدل، تصادفی‌بودن، تنظیمات یا درخواست‌های متناقض ممکن است علت باشند. ارزیابی ما باید مستقل از هیجان یا سلیقه اولیه انجام شود.</p>
+</section>
+<section id="section-6" class="article-section"><h2>۶. نمایش عملی تفاوت توصیف ساده و هدفمند</h2>
+<p>با یک درخواست ساده آغاز می‌کنیم: &#171;یک فنجان قهوه&#187;. نتیجه بالقوه می‌تواند عکس، نقاشی، فنجان قهوه روی میز یا تصویر یک کافه باشد. هیچ‌یک به خودی خود غلط نیست؛ فضای تصمیم‌گیری به مدل واگذار شده است. اگر هدف فروش یک قهوه آرامش‌بخش باشد، توصیف قصد و شرایط لازم به مدل کمک می‌کند تصویر مرتبط‌تری پیشنهاد دهد. مستندات OpenAI و Midjourney نیز بر وضوح توصیف محتوا، محیط، سبک و محدودیت‌ها تأکید دارند [۳،۴].</p>
+<figure class="article-figure"><picture><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-01-comparison.webp"><img src="article_photo/prompt-chapter-01-comparison.webp" width="1122" height="280" alt="فنجان ساده در زمینه سفید در کنار نمونه فنجان در آشپزخانه" loading="lazy" decoding="async"></picture><figcaption>فنجان ساده در زمینه سفید در کنار نمونه فنجان در آشپزخانه — تصویر توضیحی تولیدشده با هوش مصنوعی برای این مجموعه؛ نمونه مستقل آزمایش کنترل‌شده نیست.</figcaption></figure>
+<div class="concept-note"><strong>پرامپت فارسی:</strong> عکس تبلیغاتی واقع‌گرایانه از یک فنجان سرامیکی سفید با قهوه داغ روی میز چوبی روشن، کنار پنجره در صبح، نور نرم از سمت چپ، فضای آرام، پس‌زمینه خلوت، بدون نوشته و نشان تجاری.</div>
+<div class="concept-note" dir="ltr" lang="en" style="text-align:left;overflow-wrap:anywhere"><strong>English prompt:</strong> A realistic advertising photograph of a white ceramic cup filled with hot coffee on a pale wooden table beside a window in the morning. Soft light from the left, calm atmosphere, uncluttered background, no lettering or branding.</div>
+<p>در این پرامپت جنس و رنگ سوژه مشخص است؛ محیط، زمان تقریبی، جهت نور و هدف بصری تعریف شده‌اند. عبارت &#171;بدون نوشته&#187; محدودیت محتوایی است نه تضمین نتیجه. نمونه‌های تصویری این دوره برای توضیح مفهوم تولید می‌شوند و نباید به عنوان داده یک آزمایش کنترل‌شده تلقی شوند مگر اینکه تنظیمات، تعداد تکرارها و خروجی دقیق آزمایش ثبت شده باشد.</p>
+</section>
+<section id="section-7" class="article-section"><h2>۷. پنج پرسش پیش از نوشتن</h2>
+<ul>
+<li>تصویر برای چه کاربردی ساخته می‌شود؟ مثلاً بنر معرفی، تمرین یا تصویر مقاله.</li>
+<li>موضوع اصلی چیست و چه چیزی باید بدون تغییر بماند؟</li>
+<li>چه ویژگی‌هایی واقعاً دیده می‌شوند؟ جای اشیا، اندازه نسبی، نور و بافت.</li>
+<li>تصویر چگونه ارائه می‌شود؟ سبک، کادر و فضای خالی.</li>
+<li>چه خطاهایی برای کاربرد نهایی پذیرفتنی نیستند؟</li>
+</ul>
+<p>پاسخ به این پنج پرسش تعیین می‌کند چه اطلاعاتی در پرامپت ضروری است. برای مثال، نیاز به فضای خالی بالا برای تیتر بنر با یک عکس نمای نزدیک تمام‌صفحه تعارض دارد. در این حالت باید اندازه سوژه را کوچک‌تر کنیم یا نسبت تصویر را تغییر دهیم. گاهی تغییر بریف بهتر از افزودن توضیحات بیشتر است.</p>
+</section>
+<section id="section-8" class="article-section"><h2>۸. چرخه عملی تولید نخستین تصویر</h2>
+<p>مرحله اول: هدف را در یک جمله بنویسید. &#171;یک تصویر افقی معرفی قهوه با فضای کافی برای تیتر در سمت راست&#187;. مرحله دوم: سوژه و محدودیت‌ها را به عناصر بصری تبدیل کنید. &#171;یک فنجان در سمت چپ کادر، میز روشن، پس‌زمینه ساده&#187;. مرحله سوم: سبک و نور را متناسب با هدف انتخاب کنید. مرحله چهارم: در مدل در دسترس خود چند نمونه بسازید و تمام نمونه‌ها را ذخیره کنید، نه صرفاً بهترین نمونه.</p>
+<p>مرحله پنجم: معیارها را با تصویر مقایسه کنید. تعداد فنجان، جای آن، فضای خالی، خوانایی تیتر فرضی و ظاهر محصول را بررسی کنید. اگر فقط جای سوژه غلط است، پرامپت را به طور کامل بازنویسی نکنید؛ ابتدا اصلاح محدود انجام دهید. مرحله ششم: نتیجه را مستند کنید. این مستندات بعداً به شما نشان می‌دهد چه تغییرهایی واقعاً از نظر کاربرد بهتر بوده‌اند.</p>
+</section>
+<section id="section-9" class="article-section"><h2>۹. چگونه ارزیابی کنیم؟</h2>
+<p>زیبایی و انطباق دو مفهوم جداگانه هستند. ممکن است تصویر از نظر زیبایی جذاب ولی از نظر هدف تجاری ناکارآمد باشد. برای هر معیار از صفر تا دو امتیاز بدهید: صفر یعنی معیار برآورده نشده، یک یعنی بخشی برآورده شده و دو یعنی برآورده شده. معیار پیشنهادی شامل حضور سوژه، ویژگی‌های ظاهری، جای سوژه، پس‌زمینه، تناسب با کاربرد، نبود عناصر ممنوع و سلامت هندسی است. مجموع تنها ابزاری برای مقایسه داخلی است، نه یک اندازه‌گیری علمی اعتبارسنجی‌شده.</p>
+<p>اگر معیار حیاتی مانند بازنمایی محصول واقعی صفر است، بالا بودن مجموع نمرات نباید باعث پذیرش شود. برای پروژه تبلیغاتی، ناظر انسانی باید صحت کالا و ادعا را کنترل کند. تصاویر دارای نقص مهم را نگه دارید تا علت شکست را تحلیل کنید؛ حذف آن‌ها باعث می‌شود برداشت ما از عملکرد مدل بیش از حد خوش‌بینانه شود.</p>
+</section>
+<section id="section-10" class="article-section"><h2>۱۰. تمرین‌های عملی و پروژه</h2>
+<ul>
+<li>تمرین ۱: سه کاربرد به جز تبلیغات برای یک تصویر فنجان تعریف کنید و توضیح دهید در هر کاربرد کدام ویژگی باید تغییر کند.</li>
+<li>تمرین ۲: یک پرامپت پنج‌کلمه‌ای بنویسید و سپس هدف، جنس و محیط را مشخص کنید؛ دو نسخه را ذخیره کنید.</li>
+<li>تمرین ۳: سه تصویر از پرامپت یکسان تولید کنید؛ یک تفاوت و یک شباهت هر دو جفت را ثبت کنید.</li>
+<li>تمرین ۴: برای صفحه موبایل و بنر افقی دو بریف مستقل با موضوع ثابت طراحی کنید.</li>
+<li>تمرین ۵: تصویری با دو شیء رنگی و رابطه مکانی مشخص تولید کنید و تعداد، موقعیت و رنگ را جداگانه بسنجید.</li>
+<li>تمرین ۶: یک خروجی نامناسب را فقط با یک اصلاح هدفمند دوباره تولید یا ویرایش کنید.</li>
+<li>تمرین ۷: یک عکس ظاهراً واقعی را از نظر سایه، بازتاب و هندسه بررسی کنید؛ درباره قصد یا صحت رویداد از ظاهر تصویر نتیجه‌گیری نکنید.</li>
+<li>تمرین ۸: نتیجه سه تکرار را با معیارهای ثابت امتیازدهی کنید و علت انتخاب خروجی را بنویسید.</li>
+</ul>
+<p>پروژه پایان فصل: یک بنر معرفی نوشیدنی فرضی طراحی کنید. تحویل شامل بریف، دو نسخه پرامپت فارسی و انگلیسی، حداقل سه خروجی، جدول ارزیابی، یک اصلاح، یادداشت محدودیت و تصویر منتخب است. معیار قبولی اصلی این است که تصمیم‌های شما قابل توضیح باشند.</p>
+</section>
+<section id="section-11" class="article-section"><h2>۱۱. خودارزیابی و راهنمای پاسخ</h2>
+<ul>
+<li>چرا &#171;یک تصویر زیبا&#187; معیار موفقیت کافی نیست؟ پاسخ: هدف، مخاطب و محل استفاده را مشخص نمی‌کند و امکان ارزیابی دقیق ندارد.</li>
+<li>آیا تصویر تولیدشده دلیل وقوع یک رخداد است؟ خیر؛ شباهت ظاهری به عکس واقعی اثبات واقعیت نیست.</li>
+<li>اگر نتیجه پرامپت عوض شد چه نتیجه‌ای می‌گیریم؟ ابتدا نسخه مدل و تنظیمات را بررسی می‌کنیم؛ نمونه‌گیری نیز می‌تواند متغیر باشد.</li>
+<li>چه زمانی باید از مرجع استفاده کنیم؟ زمانی که حفظ شکل، هویت یا ساختار دقیق یک عنصر اهمیت دارد و مرجع مجاز در دسترس است.</li>
+</ul>
+</section>
+<section id="section-12" class="article-section"><h2>۱۲. چک‌لیست مهارتی</h2>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">هدف تصویر را پیش از تولید تعریف می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">سوژه و ویژگی‌های قابل مشاهده را توصیف می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">تفاوت تولید، جست‌وجو و ویرایش را می‌شناسم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">تصویر را از نظر هم‌خوانی با هدف، جدا از زیبایی بررسی می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">نمونه‌های موفق و ناموفق را ثبت می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">ادعای صحت یا تضمین مالکیت فکری را از ظاهر تصویر استنباط نمی‌کنم.</label></p>
+</section>
+<section id="section-13" class="article-section"><h2>۱۳. واژه‌نامه و جمع‌بندی</h2>
+<p>پرامپت (Prompt): ورودی جهت‌دهنده؛ مدل مولد (Generative Model): سامانه نمونه‌ساز بر پایه الگوهای آموخته‌شده؛ شرط‌دهی (Conditioning): تأثیر ورودی بر فرایند تولید؛ فضای نهفته (Latent Space): نمایش فشرده عددی؛ نمونه‌گیری (Sampling): ساخت خروجی از فرایند احتمالاتی؛ انطباق (Alignment): تطابق ویژگی‌های خروجی با درخواست.</p>
+<p>در فصل بعد، این دانش را به معماری پرامپت تبدیل می‌کنیم؛ یعنی می‌آموزیم کدام جزء پرامپت چه مسئولیتی دارد و چگونه مشکلات را به صورت ساختاریافته عیب‌یابی کنیم.</p>
+</section>
+<section id="section-14" class="article-section"><h2>منابع علمی و فنی</h2>
+<ol>
+<li>[۱] Rombach et al. (2022). High-Resolution Image Synthesis with Latent Diffusion Models. CVPR. — <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۲] Ghosh et al. (2023). GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment. NeurIPS. — <a href="https://arxiv.org/abs/2310.11513" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۳] OpenAI Academy. Creating images with ChatGPT. — <a href="https://openai.com/academy/image-generation/" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۴] Midjourney Documentation. Prompt Basics. — <a href="https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۵] Hugging Face Diffusers. Reproducibility. — <a href="https://huggingface.co/docs/diffusers/main/using-diffusers/reusing_seeds" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+</ol>
+</section>
+<div class="concept-note"> <p><a href="article-image-prompt-architecture.html">فصل بعد: ساختار پرامپت</a></p><a href="./Articles.html">فهرست مقالات</a></div>
+<p class="article-endmark">— پایان فصل 1 —</p>
+</div></div></article></main>
+<footer class="articles-footer">
+<span>© Abilities Ads</span>
+<a href="https://abilitiesads.com/Articles.html">همهٔ مقالات</a>
+</footer>
+<script defer="" src="./script/article.js"></script>
+<button aria-hidden="true" aria-label="Back to top" class="internal-nav-back-to-top" id="internalNavBackToTop" tabindex="-1" type="button"><i aria-hidden="true" class="site-nav-arrow"></i></button>
+<script defer="" src="./script/internal-navigation.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ assert.equal(doc.datePublished,"2026-12-27");
 assert.equal(doc.mainEntityOfPage["@id"],"https://abilitiesads.com/"+file);
 assert.match(html,/content="index, follow, max-image-preview:large"/);
 assert.match(fs.readFileSync("sitemap.xml","utf8"),/article-color-psychology\.html/);
-const paths=["hero","context","saturation","fit"].flatMap(n=>["article_photo/color-"+n+".jpg","article_photo/mobile/color-"+n+".jpg"]);
+const paths=["hero","context","saturation","fit"].flatMap(n=>["article_photo/color-"+n+".webp","article_photo/mobile/color-"+n+".webp"]);
 for(const p of paths)assert.ok(fs.statSync(p).size>0,p);
 assert.ok(doc.image.every(u=>paths.includes(u.replace("https://abilitiesads.com/",""))));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
@@ -35,7 +35,7 @@ try{
     return {pics:pictures.map(img=>({url:img.currentSrc,w:img.naturalWidth,h:img.naturalHeight,alt:img.alt})),overflow:document.documentElement.scrollWidth>innerWidth+2,refs:document.querySelectorAll(".references li").length,toc:document.querySelectorAll("#articleToc a").length,headline:css(document.querySelector("h1")),paragraph:css(document.querySelector(".article-section p")),font:document.fonts.check("16px Vazirmatn")};
   });
   assert.equal(result.pics.length,4);assert.equal(result.refs,10);assert.equal(result.toc,12);assert.ok(result.font);assert.equal(result.overflow,false);
-  for(const img of result.pics){assert.ok(img.alt);assert.equal(img.w,device==="mobile"?768:1536);assert.equal(img.h,device==="mobile"?512:1024);assert.equal(img.url.includes("/mobile/"),device==="mobile")}
+  for(const img of result.pics){assert.ok(img.alt);assert.match(img.url,/\.webp(?:\?|$)/);assert.equal(img.w,device==="mobile"?768:1536);assert.equal(img.h,device==="mobile"?512:1024);assert.equal(img.url.includes("/mobile/"),device==="mobile")}
   await page.locator('#articleToc a[href="#references"]').click();await page.waitForURL(/#references$/);assert.equal(await page.locator("#references").count(),1);
   await page.screenshot({path:"color-article-"+device+".png",fullPage:true});
   await page.goto(base+"/article-visual-attention-video.html",{waitUntil:"domcontentloaded"});await page.evaluate(()=>document.fonts.ready);

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="آموزش کنترل زاویه مشاهده، اندازه نما، فاصله کانونی، پرسپکتیو، عمق میدان و هندسه در پرامپت تصویر با مثال و تمرین.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>کنترل زاویه دوربین، لنز و پرسپکتیو در پرامپت تصویر | Abilities Ads</title>
+<link rel="canonical" href="https://abilitiesads.com/article-image-prompt-camera-perspective.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="کنترل زاویه دوربین، لنز و پرسپکتیو در پرامپت تصویر">
+<meta property="og:description" content="آموزش کنترل زاویه مشاهده، اندازه نما، فاصله کانونی، پرسپکتیو، عمق میدان و هندسه در پرامپت تصویر با مثال و تمرین.">
+<meta property="og:url" content="https://abilitiesads.com/article-image-prompt-camera-perspective.html">
+<meta property="og:site_name" content="Abilities Ads">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="og:image" content="https://abilitiesads.com/article_photo/prompt-chapter-05-cover.webp">
+<meta property="og:image:alt" content="نمای بالا از فنجان قهوه روی میز چوبی">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="کنترل زاویه دوربین، لنز و پرسپکتیو در پرامپت تصویر">
+<meta name="twitter:description" content="آموزش کنترل زاویه مشاهده، اندازه نما، فاصله کانونی، پرسپکتیو، عمق میدان و هندسه در پرامپت تصویر با مثال و تمرین.">
+<meta name="twitter:image" content="https://abilitiesads.com/article_photo/prompt-chapter-05-cover.webp">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abilitiesads.com/article-image-prompt-camera-perspective.html"
+  },
+  "headline": "کنترل زاویه دوربین، لنز و پرسپکتیو در پرامپت تصویر",
+  "description": "آموزش کنترل زاویه مشاهده، اندازه نما، فاصله کانونی، پرسپکتیو، عمق میدان و هندسه در پرامپت تصویر با مثال و تمرین.",
+  "image": [
+    "https://abilitiesads.com/article_photo/prompt-chapter-05-cover.webp",
+    "https://abilitiesads.com/article_photo/prompt-chapter-05-comparison.webp"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Abilities Ads",
+    "url": "https://abilitiesads.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://abilitiesads.com/photo-resorces/Untitled-1.png"
+    }
+  },
+  "inLanguage": "fa-IR",
+  "articleSection": [
+    "مهندسی پرامپت تصویر",
+    "متوسط"
+  ],
+  "keywords": [
+    "مهندسی پرامپت تصویر",
+    "هوش مصنوعی",
+    "AI Image Prompt Engineering",
+    "عکاسی · زاویه دید · لنز · پرسپکتیو"
+  ],
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30"
+}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/fonts-local.css">
+<link rel="stylesheet" href="./css/articles.css">
+<link rel="stylesheet" href="./css/internal-navigation.css">
+<link rel="preload" as="image" href="article_photo/mobile/prompt-chapter-05-cover.webp" media="(max-width: 768px)" fetchpriority="high">
+</head>
+<body class="article-page internal-nav-page">
+<div aria-hidden="true" class="reading-progress"><span id="readingProgress"></span></div>
+<header class="article-header">
+<a aria-label="Abilities Ads home" class="articles-brand" href="https://abilitiesads.com/">
+<img alt="Abilities Ads" src="./photo-resorces/Untitled-1.png" width="1193" height="1195"/>
+</a>
+<button aria-controls="internalNavPanel" aria-expanded="false" aria-label="Open navigation menu" class="internal-nav-toggle" id="internalNavToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+</header>
+<button aria-hidden="true" aria-label="Close navigation menu" class="internal-nav-overlay" id="internalNavOverlay" tabindex="-1" type="button"></button>
+<aside aria-hidden="true" aria-label="Main navigation" class="internal-nav-panel" id="internalNavPanel" inert="" tabindex="-1">
+<nav aria-label="Main navigation">
+<ul class="internal-nav-list">
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./index.html">Home</a></div></li>
+<li class="internal-nav-item" data-submenu-group="services">
+<div class="internal-nav-row">
+<a class="internal-nav-link" data-nav-link="" data-nav-section="services" href="./Services.html">Services</a>
+<button aria-controls="internalServicesSubmenu" aria-expanded="false" aria-label="Toggle Services submenu" class="internal-nav-submenu-toggle" type="button"><span aria-hidden="true" class="internal-nav-chevron"></span></button>
+</div>
+<div aria-hidden="true" class="internal-nav-submenu" id="internalServicesSubmenu" inert="">
+<a data-nav-link="" href="./Photography.html">Photography</a>
+<a data-nav-link="" href="./Graphic-Design.html">Graphic Design</a>
+<a data-nav-link="" href="./Web-Design.html">Web Design</a>
+<a data-nav-link="" href="./addVideoAi.html">Ads Video &amp; AI</a>
+</div>
+</li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" data-nav-section="articles" href="./Articles.html">Articles</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./aboutus.html">About Us</a></div></li>
+<li class="internal-nav-item"><div class="internal-nav-row"><a class="internal-nav-link" data-nav-link="" href="./contactus.html">Contact Us</a></div></li>
+</ul>
+</nav>
+</aside>
+
+<main class="article-shell">
+<article class="article-content">
+<header class="article-hero">
+<div class="article-title-row"><a aria-label="بازگشت به مقالات" class="article-back" href="./Articles.html"><i aria-hidden="true" class="site-nav-arrow"></i></a><h1>کنترل زاویه دوربین، لنز و پرسپکتیو در پرامپت تصویر</h1><span class="article-title-spacer" aria-hidden="true"></span></div>
+<p class="article-deck">فصل پنجم | طراحی آگاهانه نمای دوربین فرضی و تفکیک خواص اپتیکی واقعی از نشانه‌های بصری مدل مولد</p>
+<figure class="article-hero-image"><picture data-image="hero"><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-05-cover.webp"><img alt="نمای بالا از فنجان قهوه روی میز چوبی" decoding="async" fetchpriority="high" src="article_photo/prompt-chapter-05-cover.webp" width="561" height="280"></picture></figure>
+<p class="image-note">تصویر اصلی: نمونه آموزشی اختصاصی تولیدشده با هوش مصنوعی.</p>
+</header>
+<div class="article-layout">
+<aside class="article-sidebar" aria-label="فهرست مطالب"><p class="toc-heading">در این مقاله</p><nav id="articleToc" aria-label="بخش‌های مقاله"><a href="#section-1">۱. اهداف یادگیری</a>
+<a href="#section-2">۲. جای دوربین و زاویه دید</a>
+<a href="#section-3">۳. زاویه‌های متداول</a>
+<a href="#section-4">۴. اندازه نما و فاصله</a>
+<a href="#section-5">۵. نمونه مقایسه زاویه برای یک سوژه</a>
+<a href="#section-6">۶. فاصله کانونی و زاویه دید لنز</a>
+<a href="#section-7">۷. لنز واید، نرمال، تله‌فوتو و ماکرو</a>
+<a href="#section-8">۸. پرسپکتیو و تفاوت آن با فاصله کانونی</a>
+<a href="#section-9">۹. دیافراگم و عمق میدان</a>
+<a href="#section-10">۱۰. هندسه، اعوجاج و بررسی خطا</a>
+<a href="#section-11">۱۱. تمرین‌ها و پروژه پایان فصل</a>
+<a href="#section-12">۱۲. خودارزیابی و چک‌لیست</a>
+<a href="#section-13">۱۳. واژه‌نامه و مسیر بعدی</a>
+<a href="#section-14">منابع علمی و فنی</a></nav></aside>
+<div class="article-body" dir="rtl"><section id="section-1" class="article-section"><h2>۱. اهداف یادگیری</h2>
+<p>پس از این فصل باید بتوانید زاویه نگاه، اندازه نما، فاصله دوربین، فاصله کانونی، زاویه دید، عمق میدان و پرسپکتیو را از هم تفکیک کنید؛ برای یک سوژه چند نمای کاربردی بنویسید و خروجی را از نظر هندسه و میزان انطباق با خواسته ارزیابی کنید.</p>
+<p>این فصل بر پایه اصول عکاسی واقعی بنا شده، اما به کارگیری آن‌ها در مدل مولد تفاوت مهمی دارد. در عکاسی واقعی دوربین، لنز و فاصله فیزیکی وجود دارند. در تولید تصویر، واژه‌های لنز و تنظیمات دوربین اغلب نشانه‌هایی برای هدایت ظاهر تصویر هستند و لزوماً شبیه‌سازی فیزیکی دقیق، متادیتای واقعی یا اجرای عددی پارامتر را تضمین نمی‌کنند.</p>
+</section>
+<section id="section-2" class="article-section"><h2>۲. جای دوربین و زاویه دید</h2>
+<p>جای دوربین ترکیبی از ارتفاع، فاصله و موقعیت افقی نسبت به سوژه است. زاویه دید از جهت نگاه نسبت به سوژه به دست می‌آید. اگر دوربین هم‌سطح چشم فرد و مستقیم روبه‌روی او باشد، تصویر با زاویه دید بالا که از بالای سر به پایین نگاه می‌کند فرق دارد. در نمای سه‌ربع، دوربین علاوه بر جلو، بخشی از وجه کنار سوژه را نشان می‌دهد.</p>
+<p>در پرامپت محصول، تعیین زاویه به وضوح ویژگی کالا کمک می‌کند. نمای روبه‌رو برای شکل برچسب یا سطح جلو مناسب است. نمای سه‌ربع برای دیدن حجم و بدنه انتخاب رایجی است. نمای بالا برای نمایش چینش اجزای روی میز ارزشمند است. انتخاب باید وابسته به هدف تصویر باشد نه فقط جذابیت ظاهری.</p>
+</section>
+<section id="section-3" class="article-section"><h2>۳. زاویه‌های متداول</h2>
+<ul>
+<li>هم‌سطح چشم یا سوژه (Eye-level): دوربین در ارتفاع متناسب با سوژه و نگاه تقریباً روبه‌رو.</li>
+<li>زاویه بالا (High angle): دوربین بالاتر است و به سمت پایین نگاه می‌کند.</li>
+<li>زاویه پایین (Low angle): دوربین پایین‌تر است و جهت نگاه به بالا است.</li>
+<li>نمای عمودی بالا (Top-down/Overhead): محور نگاه تقریباً عمود بر سطح افقی.</li>
+<li>زاویه سه‌ربع (Three-quarter view): ترکیب نمای روبه‌رو و یک سمت سوژه.</li>
+<li>زاویه مایل (Dutch angle): چرخش کادر حول محور نگاه که خط افق را مایل می‌کند.</li>
+</ul>
+<p>زاویه بالا یا پایین می‌تواند در برخی زمینه‌ها حس آسیب‌پذیری یا عظمت را منتقل کند، اما این اثر قطعی و جهانی نیست. ارتباط با سوژه، محیط، حالت بدن و مخاطب تعیین‌کننده‌اند. برای آموزش تصویری بهتر است ویژگی فیزیکی زاویه را مستقیماً بنویسید: &#171;دوربین کمی پایین‌تر از خط افق و متمایل رو به بالا، تمام ساختمان در قاب&#187;. سپس نتیجه را بر اساس رابطه ظاهری خطوط کنترل کنید.</p>
+</section>
+<section id="section-4" class="article-section"><h2>۴. اندازه نما و فاصله</h2>
+<p>اندازه نما به مقدار قاب اشغال‌شده توسط سوژه اشاره دارد. در تصاویر انسانی، نمای بسیار باز محیط را در اولویت می‌گذارد؛ نمای باز تمام بدن و بخشی از محیط را نمایش می‌دهد؛ نمای متوسط اغلب بالاتنه را نشان می‌دهد؛ نمای نزدیک یک بخش مهم مانند چهره را برجسته می‌کند؛ و نمای بسیار نزدیک جزئیات محدود را نمایش می‌دهد. اصطلاحات بسته به سنت عکاسی و سینما تغییر ظریفی دارند. برای کاهش ابهام در پرامپت، الزام هندسی را با واژه تخصصی همراه کنید.</p>
+<p>برای نمونه، &#171;نمای نزدیک یک ساعت&#187; ممکن است کل ساعت یا تنها صفحه آن را نشان دهد. &#171;تمام صفحه ساعت و لبه قاب در تصویر، بندها در دو سوی قاب نیمه‌بریدگی طبیعی داشته باشند&#187; انتظار دقیق‌تر ایجاد می‌کند. نمای بسته با درخواست &#171;محیط کامل شهر در پس‌زمینه&#187; ممکن است تعارض داشته باشد؛ باید اولویت موضوع و مقدار محیط مشخص شود.</p>
+</section>
+<section id="section-5" class="article-section"><h2>۵. نمونه مقایسه زاویه برای یک سوژه</h2>
+<figure class="article-figure"><picture><source media="(max-width: 768px)" srcset="article_photo/mobile/prompt-chapter-05-comparison.webp"><img src="article_photo/prompt-chapter-05-comparison.webp" width="1122" height="280" alt="فنجان قهوه از کنار و سپس با زاویه عمودی از بالا" loading="lazy" decoding="async"></picture><figcaption>فنجان قهوه از کنار و سپس با زاویه عمودی از بالا — تصویر توضیحی تولیدشده با هوش مصنوعی برای این مجموعه؛ نمونه مستقل آزمایش کنترل‌شده نیست.</figcaption></figure>
+<div class="concept-note"><strong>پرامپت فارسی:</strong> عکس تبلیغاتی یک فنجان سرامیکی عاجی حاوی قهوه روی میز چوبی، نمای روبه‌رو نزدیک به ارتفاع فنجان، دسته و بدنه به وضوح دیده شوند، نور طبیعی نرم، پس‌زمینه ساده.</div>
+<div class="concept-note" dir="ltr" lang="en" style="text-align:left;overflow-wrap:anywhere"><strong>English prompt:</strong> An advertising photograph of an ivory ceramic cup filled with coffee on a wooden table. Low, near cup-level frontal view showing the handle and body clearly, soft natural light and a plain background.</div>
+<div class="concept-note"><strong>پرامپت فارسی:</strong> عکس همان نوع فنجان سرامیکی عاجی با قهوه روی میز چوبی، دوربین تقریباً عمود از بالا، سطح نوشیدنی، لبه گرد و جای دسته دیده شوند، نور طبیعی نرم، سطح میز ساده.</div>
+<div class="concept-note" dir="ltr" lang="en" style="text-align:left;overflow-wrap:anywhere"><strong>English prompt:</strong> A photograph of the same type of ivory ceramic coffee cup on a wooden table, camera looking almost vertically down, beverage surface, circular rim and handle position visible, soft natural light, simple tabletop.</div>
+<p>نسخه نخست حجم و ظاهر بدنه را برجسته می‌کند؛ نسخه بالا رنگ و بافت سطح نوشیدنی را بهتر نشان می‌دهد. این نتیجه به تصویر توضیحی قابل مشاهده محدود است. برای اثبات اینکه یک زاویه به فروش بیشتر منجر می‌شود، باید آزمایشی با مخاطب و شرایط مشخص انجام داد؛ تفاوت ظاهری دو نمونه به تنهایی چنین ادعایی را پشتیبانی نمی‌کند.</p>
+</section>
+<section id="section-6" class="article-section"><h2>۶. فاصله کانونی و زاویه دید لنز</h2>
+<p>فاصله کانونی (Focal Length) یک مشخصه اپتیکی است که با اندازه حسگر به زاویه دید مرتبط می‌شود. در موقعیت ثابت دوربین، فاصله کانونی بلندتر معمولاً زاویه دید باریک‌تر و بزرگنمایی بیشتر ایجاد می‌کند. فاصله کانونی کوتاه‌تر دامنه بیشتری از صحنه را ثبت می‌کند. Nikon در راهنمای خود ارتباط فاصله کانونی با زاویه دید و بزرگنمایی را توضیح می‌دهد [۱].</p>
+<p>اعداد ۲۴، ۳۵، ۵۰ یا ۸۵ میلی‌متر را بهتر است همراه با فرض معادل دوربین فول‌فریم به کار ببریم. اندازه حسگر متفاوت می‌تواند زاویه دید ثبت‌شده را تغییر دهد. برای درک اصول، تصور کنید روبه‌روی یک ساختمان ثابت ایستاده‌اید. با لنز کوتاه‌تر فضای بیشتری در قاب می‌بینید؛ با لنز بلندتر بخش کوچک‌تری از همان صحنه را بزرگ‌تر ثبت می‌کنید. از همان نقطه، رابطه اندازه نسبی اشیاء تغییر بنیادین نمی‌کند؛ ممکن است فقط کادر عوض شده باشد.</p>
+</section>
+<section id="section-7" class="article-section"><h2>۷. لنز واید، نرمال، تله‌فوتو و ماکرو</h2>
+<p>لنز واید می‌تواند برای نشان دادن محیط، معماری و فضای نزدیک مفید باشد. اگر برای پر کردن قاب بیش از حد به سوژه نزدیک شویم، بخش‌های نزدیک‌تر نسبت به بخش‌های دورتر بزرگ‌تر ظاهر می‌شوند؛ این نتیجه عمدتاً ناشی از موقعیت دوربین است. برای فضای داخلی، پرامپت &#171;نمای گسترده معماری، خطوط عمودی نسبتاً مستقیم، فاصله مناسب دوربین و فضای کافی&#187; می‌تواند هدف را واضح‌تر کند.</p>
+<p>فاصله کانونی حدود ۵۰ میلی‌متر معادل فول‌فریم معمولاً در گروه نرمال قرار می‌گیرد؛ این نام یک طبقه‌بندی تقریبی است و لزوماً همان ادراک چشم انسان نیست. لنز متوسط تله مانند ۸۵ میلی‌متر در پرتره رایج است، زیرا اجازه می‌دهد از فاصله بیشتر کادری نزدیک به دست آوریم. لنزهای بلندتر برای ثبت سوژه دور و ایجاد کادر محدودتر مفیدند. دسته‌بندی دقیق عددها در همه منابع و کاربردها یکسان نیست [۲].</p>
+<p>ماکرو به عکاسی با بزرگنمایی زیاد از سوژه کوچک مرتبط است. در تعریف رایج لنز ماکرو حقیقی، رسیدن به نسبت بازتولید ۱:۱ معیار شناخته‌شده‌ای است. در مدل مولد، &#171;macro photograph of fabric fibers&#187; احتمال ظاهر جزئیات بزرگ‌نمایی‌شده را افزایش می‌دهد، اما ثابت نمی‌کند فایل واقعاً نسبت بازتولید ۱:۱ دارد. برای بررسی دقیق بافت واقعی باید عکس مرجع با مقیاس معلوم داشته باشیم.</p>
+</section>
+<section id="section-8" class="article-section"><h2>۸. پرسپکتیو و تفاوت آن با فاصله کانونی</h2>
+<p>پرسپکتیو (Perspective) روابط ظاهری اندازه و موقعیت اشیا بر اساس موقعیت دید است. اگر دوربین به یک فنجان نزدیک شود و میز و پنجره دورتر باشند، فنجان در نسبت با پنجره بزرگ‌تر به نظر می‌رسد. اگر فاصله دوربین را زیاد کنیم و با لنز بلندتر همان اندازه تقریبی فنجان را در قاب نگه داریم، رابطه اندازه نسبی پس‌زمینه و سوژه تغییر می‌کند؛ این تغییر را اغلب فشردگی پرسپکتیو می‌نامند [۲].</p>
+<p>یکی از اشتباه‌های رایج این است که نسبت فواصل را فقط به فاصله کانونی نسبت دهیم. از نظر هندسه تصویربرداری، موقعیت دوربین تعیین‌کننده پرسپکتیو است. طول کانونی انتخاب کادر را تغییر می‌دهد و در عمل باعث می‌شود برای اندازه نمای مشابه جای دوربین تغییر کند. بنابراین در پرامپت، علاوه بر عدد لنز، جای فرضی دوربین، رابطه اندازه اشیاء و میزان فضای پیرامونی را توضیح دهید. اگر زاویه و رابطه مکانی دقیق حیاتی است، کنترل ساختار یا ابزار سه‌بعدی مناسب‌تر از اتکا به متن تنها است.</p>
+</section>
+<section id="section-9" class="article-section"><h2>۹. دیافراگم و عمق میدان</h2>
+<p>عمق میدان (Depth of Field) بازه فاصله‌ای اطراف صفحه فوکوس است که در شرایط نمایش و معیار وضوح مشخص، به اندازه کافی شارپ به نظر می‌رسد. بازشدگی دیافراگم، فاصله فوکوس، فاصله کانونی و معیار شارپنس نقش دارند [۳]. در شرایط قابل مقایسه، گشودگی بزرگ‌تر دیافراگم (عدد f کوچک‌تر) اغلب عمق میدان محدودتری ایجاد می‌کند. اما نمی‌توان تنها از عدد f بدون توجه به فاصله و لنز نتیجه قطعی گرفت.</p>
+<p>برای پرامپت، ویژگی بصری را مستقیم توضیح دهید: &#171;صفحه ساعت و لبه‌های مهم آن واضح، نوشته‌های نامربوط پس‌زمینه محو&#187; یا &#171;نمای معماری با وضوح قابل قبول از پیش‌زمینه تا ساختمان&#187;. نوشتن f/1.8 نشانه‌ای سبک‌شناختی است و تضمین متادیتای دوربین یا اندازه واقعی بوکه نیست. بوکه به کیفیت ظاهری نواحی خارج از فوکوس مربوط است؛ عمق میدان به گستره قابل قبول وضوح اشاره می‌کند. این دو یکی نیستند.</p>
+</section>
+<section id="section-10" class="article-section"><h2>۱۰. هندسه، اعوجاج و بررسی خطا</h2>
+<p>باید اعوجاج اپتیکی (مانند خمیدگی بشکه‌ای) را از پرسپکتیو نزدیک یا همگرایی خطوط در اثر جهت دوربین جدا کرد. در تصویر ساختمان با نگاه مایل به بالا، خطوط عمودی ممکن است همگرا شوند؛ این به هندسه موقعیت دید مربوط است. لنز نیز ممکن است جداگانه موجب اعوجاج شود. در الگوهای واقعی‌نما، مدل ممکن است ستون‌ها، پنجره‌ها یا لبه‌ها را ناهماهنگ تولید کند.</p>
+<p>برای ارزیابی، انتخاب نمای مناسب را با این سؤال‌ها آغاز کنید: آیا زاویه درخواست‌شده دیده می‌شود؟ آیا سوژه به میزان مورد انتظار قاب را پر می‌کند؟ آیا نسبت‌های هندسی و اجزای مهم با مرجع سازگارند؟ آیا بخش لازم واضح است؟ آیا پس‌زمینه مزاحم است؟ اگر نتیجه‌ای ظاهراً زیبا اما از نظر فنی نامعتبر است، نباید به عنوان تصویر اندازه‌گیری یا مستند واقعی استفاده شود.</p>
+</section>
+<section id="section-11" class="article-section"><h2>۱۱. تمرین‌ها و پروژه پایان فصل</h2>
+<ul>
+<li>تمرین ۱: پنج تصویر از سوژه‌های یکسان را از نظر زاویه و اندازه نما توصیف کنید.</li>
+<li>تمرین ۲: برای فنجان، نماهای روبه‌رو، سه‌ربع و عمودی بالا بنویسید؛ در هر کدام بخش مهم قابل مشاهده را مشخص کنید.</li>
+<li>تمرین ۳: همان سوژه را در نمای باز و بسته طراحی کنید و میزان محیط را کنترل کنید.</li>
+<li>تمرین ۴: با گوشی یا دوربین، از مکان ثابت کادر باز و بسته بگیرید؛ سپس مکان را تغییر دهید و رابطه نزدیک و دور را مقایسه کنید.</li>
+<li>تمرین ۵: یک پرتره خیالی با پس‌زمینه محو و یک تصویر با عمق میدان بیشتر بسازید؛ نواحی واضح را مشخص کنید.</li>
+<li>تمرین ۶: برای ساختمان فرضی نمای واید و نمای محدودتر طراحی کنید و خطوط بنا را کنترل کنید.</li>
+<li>تمرین ۷: یک بافت پارچه را در نمای ماکرو تولید کنید؛ مواردی را که بدون مرجع نمی‌توان سنجید یادداشت کنید.</li>
+<li>تمرین ۸: نمونه‌های سه تکرار از یک زاویه ثابت را بررسی و خطاهای هندسی را مستند کنید.</li>
+</ul>
+<p>پروژه: برای یک محصول فرضی سه نمای معرفی بسازید: نمای کامل سه‌ربع، نمای بالا و نمای نزدیک از یک ویژگی مهم. در هر بریف هدف نما، موقعیت دوربین، محدوده قاب، فوکوس و معیار قبولی را نوشته و خروجی‌ها را کنار هم قرار دهید. اگر هندسه یا هویت محصول ناهماهنگ است، از مرجع مجاز استفاده کنید یا آن را به عنوان محدودیت نمونه اعلام کنید.</p>
+</section>
+<section id="section-12" class="article-section"><h2>۱۲. خودارزیابی و چک‌لیست</h2>
+<p>سؤال: آیا فاصله کانونی به تنهایی پرسپکتیو را تغییر می‌دهد؟ پاسخ: در جای ثابت عمدتاً زاویه دید و اندازه قاب را تغییر می‌دهد، پرسپکتیو به موقعیت دوربین بستگی دارد. سؤال: آیا f/1.8 در پرامپت تضمین عمق میدان فیزیکی است؟ خیر؛ این در مدل مولد نشانه توصیفی است. سؤال: چرا نمای بالا برای بعضی محصولات مفید است؟ بخش بالایی، نظم اجزا و سطح محصول را نمایان می‌کند.</p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">زاویه نگاه و اندازه نما را جدا بیان می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">فاصله کانونی را با زاویه دید اشتباه نمی‌گیرم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">رابطه موقعیت دوربین و پرسپکتیو را توضیح می‌دهم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">عمق میدان را از بوکه و فاصله فوکوس تفکیک می‌کنم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">درباره ویژگی اپتیکی واقعی تصویر مولد ادعای غیرمستند ندارم.</label></p>
+<p><label><input type="checkbox" style="accent-color:#133A5E;margin-left:8px">کادر، وضوح و سازگاری هندسی را کنترل می‌کنم.</label></p>
+</section>
+<section id="section-13" class="article-section"><h2>۱۳. واژه‌نامه و مسیر بعدی</h2>
+<p>زاویه دوربین (Camera Angle)، اندازه نما (Shot Size)، فاصله کانونی (Focal Length)، زاویه دید (Angle of View)، پرسپکتیو (Perspective)، عمق میدان (Depth of Field)، دیافراگم (Aperture)، بوکه (Bokeh)، اعوجاج (Distortion)، ماکرو (Macro).</p>
+<p>در فصل ششم، کنترل نورپردازی شامل کیفیت، جهت، شدت نسبی، رنگ و اثر آن بر جنس و حجم سوژه را یاد خواهیم گرفت.</p>
+</section>
+<section id="section-14" class="article-section"><h2>منابع علمی و فنی</h2>
+<ol>
+<li>[۱] Nikon. Understanding Focal Length. — <a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-focal-length" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۲] Cambridge in Colour. Understanding Camera Lenses. — <a href="https://www.cambridgeincolour.com/tutorials/camera-lenses.htm" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۳] Nikon. Photography Glossary. — <a href="https://www.nikonusa.com/learn-and-explore/photography-glossary/zssfloifhvou/1/focal-length-multiplier.html" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+<li>[۴] Google Cloud. A developer’s guide to Imagen 3 on Vertex AI. — <a href="https://cloud.google.com/blog/products/ai-machine-learning/a-developers-guide-to-imagen-3-on-vertex-ai" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></li>
+</ol>
+</section>
+<div class="concept-note"><a href="article-image-prompt-composition.html">فصل قبل: ترکیب‌بندی</a> <p>فصل ششم: مهندسی نورپردازی (در برنامه تألیف)</p><a href="./Articles.html">فهرست مقالات</a></div>
+<p class="article-endmark">— پایان فصل 5 —</p>
+</div></div></article></main>
+<footer class="articles-footer">
+<span>© Abilities Ads</span>
+<a href="https://abilitiesads.com/Articles.html">همهٔ مقالات</a>
+</footer>
+<script defer="" src="./script/article.js"></script>
+<button aria-hidden="true" aria-label="Back to top" class="internal-nav-back-to-top" id="internalNavBackToTop" tabindex="-1" type="button"><i aria-hidden="true" class="site-nav-arrow"></i></button>
+<script defer="" src="./script/internal-navigation.js"></script>
+</body>
+</html>
