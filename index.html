@@ -475,6 +475,7 @@ let hoverDelay;
 const panels = document.querySelector('.panels');
 
 const slideLoads = new WeakMap();
+let pinnedTile = null;
 let activeSlideshows = [];
 
 const slatDirections = [
@@ -531,11 +532,14 @@ function reserveBrandFrames() {
 function loadSlide(slide) {
   const cached = slideLoads.get(slide);
   if (cached) return cached;
-  slide.src = slide.dataset.src;
-  const ready = slide.decode().then(() => true, () => {
-    slideLoads.delete(slide);
-    slide.removeAttribute('src');
-    return false;
+  const ready = new Promise(resolve => {
+    slide.addEventListener('load', () => resolve(slide.naturalWidth > 0), { once: true });
+    slide.addEventListener('error', () => {
+      slideLoads.delete(slide);
+      slide.removeAttribute('src');
+      resolve(false);
+    }, { once: true });
+    slide.src = slide.dataset.src;
   });
   slideLoads.set(slide, ready);
   return ready;
@@ -602,6 +606,7 @@ function activate(tile) {
 }
 
 function assemble() {
+  pinnedTile = null;
   clearTimeout(hoverDelay);
   panels.classList.add('reassembling');
   activate(null);
@@ -611,19 +616,21 @@ function assemble() {
 
 tiles.forEach(tile => {
   tile.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') {
+    if (event.pointerType === 'mouse' && !pinnedTile) {
       hoverDelay = setTimeout(() => activate(tile), 110);
     }
   });
   tile.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') {
+    if (event.pointerType === 'mouse' && !pinnedTile) {
       clearTimeout(hoverDelay);
       activate(null);
     }
   });
-  tile.addEventListener('click', event => {
+  tile.addEventListener('click', () => {
     clearTimeout(hoverDelay);
-    if (event.pointerType !== 'mouse') activate(selected === tile ? null : tile);
+    if (tile.disabled) return;
+    pinnedTile = pinnedTile === tile ? null : tile;
+    activate(pinnedTile);
   });
 });
 
@@ -643,11 +650,17 @@ hamburger.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') activate(null);
+  if (event.key === 'Escape') {
+    pinnedTile = null;
+    clearTimeout(hoverDelay);
+    activate(null);
+  }
 });
 reserveBrandFrames();
 brandMark.addEventListener('load', reserveBrandFrames);
 window.addEventListener('resize', () => {
+  pinnedTile = null;
+  clearTimeout(hoverDelay);
   reserveBrandFrames();
   activate(null);
 });
