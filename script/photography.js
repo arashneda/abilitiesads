@@ -16,11 +16,17 @@ const items = [...document.querySelectorAll('.genre-item')];
 let currentIndex = 0, token = 0, prefetch = null, savedOverflow = '';
 const absolute = url => new URL(url, document.baseURI).href;
 const displayURL = img => absolute(img.dataset.displaySrc || img.currentSrc || img.src);
-function showImage(image) {
+function showImage(image, animate = false) {
   image.id = 'lightbox-img';
   image.alt = activeImages[currentIndex]?.alt || 'Photography';
   displayed.replaceWith(image);
   displayed = image;
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return image.animate(
+      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 460, easing: 'ease-in' }
+    ).finished.catch(() => {});
+  }
 }
 function setStatus(message) { if(status) status.textContent=message; }
 function makeImage(url) {
@@ -59,27 +65,27 @@ function show(index) {
   if(full) full.href=card.dataset.fullSrc||card.src;
   const preview=absolute(card.currentSrc || card.src);
   const url=displayURL(card);
-  const placeholder=new Image();
-  placeholder.decoding='async';
-  placeholder.src=preview;
-  showImage(placeholder);
-  if(preview===url && card.complete && card.naturalWidth) {
-    setStatus('');
-    maybePrefetch(request,0);
-    return;
-  }
+  const start = performance.now();
+  const candidate = prefetch?.url === url ? prefetch : makeImage(url);
+  prefetch = null;
+  const isCurrent = () => token === request && lightbox.classList.contains('active');
   setStatus('Loading photo…');
-  const start=performance.now();
-  const candidate=prefetch?.url===url?prefetch:makeImage(url);
-  prefetch=null;
-  candidate.ready.then(img=>{
-    if(token!==request || !lightbox.classList.contains('active')) return;
-    showImage(img);
+  const previewReady = preview === url ? Promise.resolve() : makeImage(preview).ready.then(img => {
+    if (!isCurrent() || displayed.dataset.request === String(request)) return;
+    img.dataset.request = String(request);
+    return showImage(img, true);
+  }).catch(() => {});
+  candidate.ready.then(async img => {
+    if (!isCurrent()) return;
+    const previewShown = displayed.dataset.request === String(request);
+    if (previewShown) await previewReady;
+    if (!isCurrent()) return;
+    img.dataset.request = String(request);
+    showImage(img, !previewShown);
     setStatus('');
-    maybePrefetch(request,performance.now()-start);
-  }).catch(()=>{
-    if(token!==request || !lightbox.classList.contains('active')) return;
-    setStatus('Preview shown. Select the photo again to retry.');
+    maybePrefetch(request, performance.now() - start);
+  }).catch(() => {
+    if (isCurrent()) setStatus('Could not load the full preview. Select the photo again to retry.');
   });
 }
 function open(index) {

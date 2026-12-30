@@ -17,30 +17,55 @@
   let previousFocus = null;
   let previousOverflow = "";
   let isOpen = false;
+  let mediaRequest = 0;
+  let entrance;
 
   function resetVideo() {
     lightboxVideo.pause();
     lightboxVideo.removeAttribute("src");
+    lightboxVideo.removeAttribute("poster");
     lightboxVideo.load();
     lightboxVideo.style.display = "none";
   }
 
+  function reveal(element) {
+    entrance?.cancel();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    entrance = element.animate(
+      [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 460, easing: "ease-in" }
+    );
+  }
+
   function showMedia(media) {
     if (!media) return;
-    resetVideo();
-    lightboxImg.removeAttribute("src");
-    lightboxImg.style.display = "none";
+    const request = ++mediaRequest;
     if (media.dataset.videoSrc) {
-      // Only a deliberate opening (or deliberate next/previous navigation)
-      // attaches an MP4 source; no gallery card has an eager video URL.
+      resetVideo();
+      lightboxImg.style.display = "none";
+      const thumbnail = media.querySelector("img");
+      const poster = thumbnail?.dataset.deferredSrc || thumbnail?.currentSrc || thumbnail?.getAttribute("src");
+      if (poster) lightboxVideo.poster = poster;
       lightboxVideo.src = media.dataset.videoSrc;
       lightboxVideo.style.display = "block";
-      lightboxVideo.load();
+      reveal(lightboxVideo);
       lightboxVideo.play().catch(() => { /* Native controls remain usable. */ });
     } else {
-      lightboxImg.src = media.dataset.fullSrc || media.currentSrc || media.src;
-      lightboxImg.alt = media.alt || "";
-      lightboxImg.style.display = "block";
+      const url = media.dataset.fullSrc || media.currentSrc || media.src;
+      const image = new Image();
+      image.onload = () => {
+        if (!isOpen || request !== mediaRequest) return;
+        resetVideo();
+        lightboxImg.src = image.src;
+        lightboxImg.alt = media.alt || "";
+        lightboxImg.style.display = "block";
+        reveal(lightboxImg);
+      };
+      image.onerror = () => {
+        const fallback = media.currentSrc || media.src;
+        if (fallback && image.src !== fallback) image.src = fallback;
+      };
+      image.src = url;
     }
     document.getElementById("lb-number").textContent = media.dataset.number || "";
     document.getElementById("lb-author").textContent = media.dataset.author ? "Artist: " + media.dataset.author : "";
@@ -74,6 +99,8 @@
   function closeLightbox() {
     if (!isOpen) return;
     isOpen = false;
+    mediaRequest++;
+    entrance?.cancel();
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
     resetVideo();

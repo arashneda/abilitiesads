@@ -2126,26 +2126,9 @@
     </div>
   </div>
 
-  <script src="./script/photography.js"></script>
+  <script src="./script/photography.js?v=gallery-motion-2"></script>
 <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
   <script src="./script/internal-navigation.js" defer></script>
-<script>
-(() => {
-  const viewer = document.querySelector('#lightbox');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let entrance;
-  function reveal(event) {
-    if (!viewer.classList.contains('active') || reducedMotion.matches) return;
-    entrance?.cancel();
-    entrance = event.currentTarget.animate(
-      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 460, easing: 'ease-in' }
-    );
-  }
-  viewer.querySelector('#lightbox-img').addEventListener('load', reveal);
-  viewer.querySelector('#lightbox-video')?.addEventListener('loadeddata', reveal);
-})();
-</script>
 </body>
 
 </html>
