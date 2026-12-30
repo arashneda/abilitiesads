@@ -16,8 +16,8 @@
     
     
     <link rel="stylesheet" href="./css/fonts-local.css">
-    <link rel="preload" as="image" href="photo-resorces/Horizental.webp" fetchpriority="high" media="(min-width: 761px)" />
-<link rel="preload" as="image" href="photo-resorces/vertical.webp" fetchpriority="high" media="(max-width: 760px)" />
+
+
 <style>
 .hamburger.active span:nth-child(2),
 .menu,
@@ -40,7 +40,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: url(photo-resorces/Horizental.webp) center/cover no-repeat;
+
   position: relative;
   overflow-x: hidden;
 }
@@ -157,7 +157,7 @@ body {
 }
 @media (max-width: 760px) {
   body {
-    background-image: url(photo-resorces/vertical.webp);
+
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -222,12 +222,11 @@ body {
   }
 }
 
-body { background: #101a28; }
+body { background: #133a5e; }
 @media (max-width: 760px) { body { background-image: none; } }
 .panels { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
 .tile { display: block; position: relative; overflow: hidden; min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .tile:focus-visible { outline: 2px solid white; outline-offset: -4px; z-index: 1; }
-.hero-photo { position: absolute; left: var(--left, 0); top: var(--top, 0); width: 400%; height: 400%; object-fit: cover; pointer-events: none; }
 .slide {
   position: absolute;
   inset: 2px;
@@ -308,6 +307,41 @@ body { background: #101a28; }
 @media (prefers-reduced-motion: reduce) {
   .panels.tracing .tile::after { animation: none; }
 }
+.brand-mark {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 50%;
+  width: 60px;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .brand-mark { width: clamp(45px, 14vw, 60px); }
+}
+.brand-mark { width: 49px; }
+@media (max-width: 760px) {
+  .brand-mark { width: clamp(36px, 11vw, 49px); }
+}
+@media (min-width: 761px) {
+  .menu-container {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, calc(-50% + 32px));
+  }
+  .hamburger { margin-top: 0; }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -20px) scale(.95);
+  }
+  .menu.show { transform: translate(-50%, 0) scale(1); }
+}
+.tile.brand-reserved { cursor: default; }
+.tile.brand-reserved .slide { display: none; }
 </style>
     <title>Abilities Advertising Agency | Creative & Digital Solutions</title>
   </head>
@@ -315,97 +349,97 @@ body { background: #101a28; }
   <body>
 <div class="panels" aria-label="Selected work">
   <button class="tile" type="button" aria-label="Photography slideshow 1" aria-pressed="false" style="--left: 0%; --top: 0%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/001.webp" alt="" decoding="async">
     <img class="slide" src="photo/002.webp" alt="" decoding="async">
     <img class="slide" src="photo/003.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 2" aria-pressed="false" style="--left: -100%; --top: -0%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/005.webp" alt="" decoding="async">
     <img class="slide" src="photo/006.webp" alt="" decoding="async">
     <img class="slide" src="photo/008.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 3" aria-pressed="false" style="--left: -200%; --top: -0%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/010.webp" alt="" decoding="async">
     <img class="slide" src="photo/011.webp" alt="" decoding="async">
     <img class="slide" src="photo/012.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 4" aria-pressed="false" style="--left: -300%; --top: -0%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/013.webp" alt="" decoding="async">
     <img class="slide" src="photo/014.webp" alt="" decoding="async">
     <img class="slide" src="photo/015.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 5" aria-pressed="false" style="--left: 0%; --top: -100%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/016.webp" alt="" decoding="async">
     <img class="slide" src="photo/019.webp" alt="" decoding="async">
     <img class="slide" src="photo/020.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 6" aria-pressed="false" style="--left: -100%; --top: -100%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/021.webp" alt="" decoding="async">
     <img class="slide" src="photo/023.webp" alt="" decoding="async">
     <img class="slide" src="photo/024.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 7" aria-pressed="false" style="--left: -200%; --top: -100%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/025.webp" alt="" decoding="async">
     <img class="slide" src="photo/027.webp" alt="" decoding="async">
     <img class="slide" src="photo/029.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 8" aria-pressed="false" style="--left: -300%; --top: -100%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/030.webp" alt="" decoding="async">
     <img class="slide" src="photo/032.webp" alt="" decoding="async">
     <img class="slide" src="photo/034.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 9" aria-pressed="false" style="--left: 0%; --top: -200%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/037.webp" alt="" decoding="async">
     <img class="slide" src="photo/041.webp" alt="" decoding="async">
     <img class="slide" src="photo/042.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 10" aria-pressed="false" style="--left: -100%; --top: -200%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/044.webp" alt="" decoding="async">
     <img class="slide" src="photo/045.webp" alt="" decoding="async">
     <img class="slide" src="photo/047.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 11" aria-pressed="false" style="--left: -200%; --top: -200%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/048.webp" alt="" decoding="async">
     <img class="slide" src="photo/049.webp" alt="" decoding="async">
     <img class="slide" src="photo/050.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 12" aria-pressed="false" style="--left: -300%; --top: -200%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/051.webp" alt="" decoding="async">
     <img class="slide" src="photo/053.webp" alt="" decoding="async">
     <img class="slide" src="photo/054.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 13" aria-pressed="false" style="--left: 0%; --top: -300%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/055.webp" alt="" decoding="async">
     <img class="slide" src="photo/056.webp" alt="" decoding="async">
     <img class="slide" src="photo/058.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 14" aria-pressed="false" style="--left: -100%; --top: -300%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/062.webp" alt="" decoding="async">
     <img class="slide" src="photo/063.webp" alt="" decoding="async">
     <img class="slide" src="photo/064.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 15" aria-pressed="false" style="--left: -200%; --top: -300%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/065.webp" alt="" decoding="async">
     <img class="slide" src="photo/066.webp" alt="" decoding="async">
     <img class="slide" src="photo/068.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 16" aria-pressed="false" style="--left: -300%; --top: -300%">
-    <picture><source media="(max-width: 760px)" srcset="photo-resorces/vertical.webp"><img class="hero-photo" src="photo-resorces/Horizental.webp" alt="" fetchpriority="high"></picture>
+
     <img class="slide current" src="photo/070.webp" alt="" decoding="async">
     <img class="slide" src="photo/071.webp" alt="" decoding="async">
     <img class="slide" src="photo/072.webp" alt="" decoding="async">
@@ -419,6 +453,7 @@ body { background: #101a28; }
         <span></span>
         <span></span>
         <span></span>
+        <img class="brand-mark" src="photo-resorces/logo%20with%20final%20color.png" alt="">
       </div>
 
       <!-- Menu -->
@@ -439,7 +474,7 @@ let selected;
 let slideshow;
 let hoverDelay;
 const panels = document.querySelector('.panels');
-let shutter;
+
 let slideShutters = [];
 
 const slatDirections = [
@@ -469,34 +504,6 @@ function openSlats(element, count, duration, direction) {
 }
 
 
-function openFromCenter(element, count, duration) {
-  const pitch = 100 / count;
-  const half = count / 2;
-  const openingTime = 0.32;
-  const frames = Array.from({ length: 81 }, (_, step) => {
-    const time = step / 80;
-    const points = ['50% 0'];
-    for (let index = 0; index < count; index++) {
-      const above = index < half;
-      const distance = above ? half - 1 - index : index - half;
-      const delay = distance * (1 - openingTime) / (half - 1);
-      const progress = Math.max(0, Math.min(1, (time - delay) / openingTime));
-      const origin = (index + (above ? 1 : 0)) * pitch;
-      const edge = origin + (above ? -1 : 1) * pitch * progress;
-      const top = Math.min(origin, edge);
-      const bottom = Math.max(origin, edge);
-      const left = 50 * (1 - progress);
-      const right = 100 - left;
-      points.push(
-        `50% ${top}%`, `${left}% ${top}%`, `${left}% ${bottom}%`,
-        `${right}% ${bottom}%`, `${right}% ${top}%`, `50% ${top}%`
-      );
-    }
-    return { clipPath: `polygon(${points.join(', ')})` };
-  });
-  return element.animate(frames, { duration, easing: 'linear' });
-}
-
 function traceFrames() {
   if (motion.matches) return;
   panels.classList.remove('tracing');
@@ -504,10 +511,28 @@ function traceFrames() {
   panels.classList.add('tracing');
 }
 
+const brandMark = document.querySelector('.brand-mark');
+
+function reserveBrandFrames() {
+  const logo = brandMark.getBoundingClientRect();
+  const reserved = tiles.filter(tile => {
+    const frame = tile.getBoundingClientRect();
+    return frame.left < logo.right && frame.right > logo.left &&
+      frame.top < logo.bottom && frame.bottom > logo.top;
+  });
+  tiles.forEach(tile => {
+    const blocked = reserved.includes(tile);
+    tile.classList.toggle('brand-reserved', blocked);
+    tile.disabled = blocked;
+  });
+  return reserved;
+}
+
 function activate(tile) {
+  if (tile?.disabled) tile = null;
   if (selected === tile) return;
   if (tile && panels.classList.contains('reassembling')) {
-    shutter?.cancel();
+
     panels.classList.remove('reassembling');
   }
   clearInterval(slideshow);
@@ -517,8 +542,8 @@ function activate(tile) {
   const activeTiles = tile ? [tile] : [];
 
   if (tile) {
-    const candidates = tiles.filter(item => item !== tile);
-    while (activeTiles.length < 3) {
+    const candidates = tiles.filter(item => item !== tile && !item.disabled);
+    while (activeTiles.length < 3 && candidates.length) {
       const index = Math.floor(Math.random() * candidates.length);
       activeTiles.push(candidates.splice(index, 1)[0]);
     }
@@ -555,22 +580,10 @@ function activate(tile) {
 
 function assemble() {
   clearTimeout(hoverDelay);
-  panels.classList.remove('tracing');
   panels.classList.add('reassembling');
   activate(null);
-  shutter?.cancel();
-  if (motion.matches) {
-    requestAnimationFrame(() => panels.classList.remove('reassembling'));
-    return;
-  }
-  const replay = openFromCenter(panels, 50, 1600);
-  shutter = replay;
-  replay.finished.then(() => {
-    if (shutter === replay) {
-      panels.classList.remove('reassembling');
-      traceFrames();
-    }
-  }, () => {});
+  requestAnimationFrame(() => panels.classList.remove('reassembling'));
+  traceFrames();
 }
 
 tiles.forEach(tile => {
@@ -609,10 +622,13 @@ hamburger.addEventListener('keydown', event => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') activate(null);
 });
-const firstPhoto = document.querySelector('.hero-photo');
-if (firstPhoto.complete) assemble();
-else firstPhoto.addEventListener('load', assemble, { once: true });
-
+reserveBrandFrames();
+brandMark.addEventListener('load', reserveBrandFrames);
+window.addEventListener('resize', () => {
+  reserveBrandFrames();
+  activate(null);
+});
+traceFrames();
 </script>
   </body>
 </html>
