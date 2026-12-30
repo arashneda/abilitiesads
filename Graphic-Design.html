@@ -19,6 +19,82 @@
   <link rel="stylesheet" href="./css/internal-navigation.css">
 <link rel="preload" as="image" href="Graphicdesign/mobile/001.webp" media="(max-width: 768px)" fetchpriority="high">
 <noscript><style>.deferred-card-image,.deferred-picture{display:none!important}</style></noscript>
+<style>
+#lightbox {
+  display: flex;
+  background: rgb(9 22 37 / 94%);
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+#lightbox.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+#lightbox .lightbox-content {
+  position: relative;
+  width: min(83vw, 1100px);
+  max-width: none;
+  text-align: center;
+}
+#lightbox.active .lightbox-content {
+  animation: gallery-open 300ms cubic-bezier(.2,.7,.25,1) both;
+}
+#lightbox #lightbox-img, #lightbox #lightbox-video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 73dvh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+#lightbox .overlay-info, #lightbox .lb-desc {
+  position: static;
+  color: #fff;
+  background: transparent;
+  max-width: 100%;
+  transform: none;
+}
+#lightbox .overlay-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .85rem;
+  margin-top: .65rem;
+}
+#lightbox .overlay-info span { color: inherit; }
+#lightbox .close-btn, #lightbox .nav {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: 50%;
+  color: #fff;
+  background: #133a5e;
+  font: 20px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+#lightbox .close-btn { top: 16px; right: 16px; font-size: 28px; }
+#lightbox .prev { left: clamp(5px, 2vw, 24px); top: 50%; transform: translateY(-50%); }
+#lightbox .next { right: clamp(5px, 2vw, 24px); top: 50%; transform: translateY(-50%); }
+#lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes gallery-open {
+  from { opacity: 0; transform: translateY(9px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lightbox, #lightbox #lightbox-img, #lightbox #lightbox-video { transition: none; }
+  #lightbox.active .lightbox-content { animation: none; }
+}
+</style>
 </head>
 
 
@@ -1046,10 +1122,10 @@
     <!-- Light Box  -->
 
     <div class="lightbox" id="lightbox">
-      <span class="close-btn">&times;</span>
+      <button type="button" class="close-btn" aria-label="Close preview">&times;</button>
 
-      <button class="nav prev">&#10094;</button>
-      <button class="nav next">&#10095;</button>
+      <button type="button" class="nav prev" aria-label="Previous media">&#10094;</button>
+      <button type="button" class="nav next" aria-label="Next media">&#10095;</button>
 
       <div class="lightbox-content">
         <img id="lightbox-img" src="" alt="" />
@@ -1070,6 +1146,23 @@
 <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
   <script src="./script/internal-navigation.js" defer></script>
 <script src="./script/defer-gallery-media.js" defer></script>
+<script>
+(() => {
+  const viewer = document.querySelector('#lightbox');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let entrance;
+  function reveal(event) {
+    if (!viewer.classList.contains('active') || reducedMotion.matches) return;
+    entrance?.cancel();
+    entrance = event.currentTarget.animate(
+      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 460, easing: 'ease-in' }
+    );
+  }
+  viewer.querySelector('#lightbox-img').addEventListener('load', reveal);
+  viewer.querySelector('#lightbox-video')?.addEventListener('loadeddata', reveal);
+})();
+</script>
 </body>
 
 </html>
