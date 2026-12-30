@@ -268,44 +268,26 @@ body { background: #133a5e; }
   opacity: 0;
   transition: none;
 }
-@property --trace-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.tile::after {
-  content: "";
+.frame-trace {
   position: absolute;
   inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
   z-index: 2;
-  padding: 1px;
-  border-radius: clamp(6px, 1vw, 14px);
-  background: conic-gradient(from calc(var(--trace-start, -41deg) + var(--trace-angle)), transparent 0deg, #e33445 12deg 64deg, transparent 82deg);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  opacity: 0;
   pointer-events: none;
+  opacity: 0;
 }
-.panels.tracing .tile::after {
-  animation: trace-frame var(--trace-duration, 1150ms) linear var(--trace-delay, 0ms) both;
-}
-.tile:nth-child(4n+2) { --trace-start: 49deg; --trace-delay: 80ms; --trace-turn: -360deg; }
-.tile:nth-child(4n+3) { --trace-start: 139deg; --trace-delay: 35ms; --trace-duration: 1250ms; }
-.tile:nth-child(4n) { --trace-start: 229deg; --trace-delay: 120ms; --trace-turn: -360deg; }
-.tile:nth-child(n+5):nth-child(-n+8) { --trace-start: 139deg; }
-.tile:nth-child(n+5):nth-child(-n+8):nth-child(even) { --trace-start: -41deg; }
-.tile:nth-child(n+9):nth-child(-n+12):nth-child(odd) { --trace-start: 49deg; }
-.tile:nth-child(n+9):nth-child(-n+12):nth-child(even) { --trace-start: 229deg; }
-.tile:nth-child(n+13):nth-child(odd) { --trace-start: 229deg; }
-.tile:nth-child(n+13):nth-child(even) { --trace-start: 139deg; }
-@keyframes trace-frame {
-  0% { --trace-angle: 0deg; opacity: 0; }
-  10% { opacity: 1; }
-  83% { opacity: 1; }
-  100% { --trace-angle: var(--trace-turn, 360deg); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .panels.tracing .tile::after { animation: none; }
+.frame-trace rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: clamp(6px, 1vw, 14px);
+  fill: none;
+  stroke: #e33445;
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-dasharray: 16 84;
 }
 .brand-mark {
   position: absolute;
@@ -349,96 +331,112 @@ body { background: #133a5e; }
   <body>
 <div class="panels" aria-label="Selected work">
   <button class="tile" type="button" aria-label="Photography slideshow 1" aria-pressed="false" style="--left: 0%; --top: 0%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/001.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/002.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/003.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 2" aria-pressed="false" style="--left: -100%; --top: -0%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/005.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/006.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/008.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 3" aria-pressed="false" style="--left: -200%; --top: -0%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/010.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/011.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/012.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 4" aria-pressed="false" style="--left: -300%; --top: -0%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/013.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/014.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/015.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 5" aria-pressed="false" style="--left: 0%; --top: -100%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/016.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/019.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/020.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 6" aria-pressed="false" style="--left: -100%; --top: -100%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/021.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/023.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/024.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 7" aria-pressed="false" style="--left: -200%; --top: -100%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/025.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/027.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/029.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 8" aria-pressed="false" style="--left: -300%; --top: -100%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/030.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/032.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/034.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 9" aria-pressed="false" style="--left: 0%; --top: -200%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/037.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/041.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/042.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 10" aria-pressed="false" style="--left: -100%; --top: -200%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/044.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/045.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/047.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 11" aria-pressed="false" style="--left: -200%; --top: -200%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/048.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/049.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/050.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 12" aria-pressed="false" style="--left: -300%; --top: -200%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/051.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/053.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/054.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 13" aria-pressed="false" style="--left: 0%; --top: -300%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/055.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/056.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/058.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 14" aria-pressed="false" style="--left: -100%; --top: -300%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/062.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/063.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/064.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 15" aria-pressed="false" style="--left: -200%; --top: -300%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/065.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/066.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/068.webp" alt="" decoding="async">
   </button>
   <button class="tile" type="button" aria-label="Photography slideshow 16" aria-pressed="false" style="--left: -300%; --top: -300%">
+    <svg class="frame-trace" aria-hidden="true" focusable="false"><rect pathLength="100"></rect></svg>
 
     <img class="slide current" data-src="photo/070.webp" alt="" decoding="async">
     <img class="slide" data-src="photo/071.webp" alt="" decoding="async">
@@ -505,11 +503,28 @@ function openSlats(element, count, duration, direction) {
 }
 
 
+const traceElements = tiles.map(tile => {
+  const outline = tile.querySelector('.frame-trace');
+  return { outline, stroke: outline.querySelector('rect'), animations: [] };
+});
+const traceSides = [0, 1, 2, 3, 2, 0, 2, 0, 1, 3, 1, 3, 3, 2, 3, 2];
+
 function traceFrames() {
   if (motion.matches) return;
-  panels.classList.remove('tracing');
-  void panels.offsetWidth;
-  panels.classList.add('tracing');
+  const { width, height } = traceElements[0].outline.getBoundingClientRect();
+  const perimeter = 2 * (width + height);
+  if (!perimeter) return;
+  const sideStarts = [width / 2, width + height / 2, width * 1.5 + height, width * 2 + height * 1.5];
+  traceElements.forEach(({ outline, stroke, animations }, index) => {
+    animations.forEach(animation => animation.cancel());
+    const start = 8 - sideStarts[traceSides[index]] / perimeter * 100;
+    const travel = index % 2 ? 100 : -100;
+    const timing = { duration: index % 4 === 2 ? 1250 : 1150, delay: [0, 80, 35, 120][index % 4] };
+    animations.splice(0, animations.length,
+      stroke.animate([{ strokeDashoffset: start }, { strokeDashoffset: start + travel }], timing),
+      outline.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .83 }, { opacity: 0 }], timing)
+    );
+  });
 }
 
 const brandMark = document.querySelector('.brand-mark');
