@@ -92,6 +92,25 @@ html:has(.bio-dialog[open]) { overflow: hidden; }
   max-width: min(700px, calc(100vw - 24px)); max-height: 90dvh;
   object-fit: contain; object-position: center; margin: auto;
 }
+.socialmedia-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 8px;
+}
+.socialmedia-abilities .about-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: 8px;
+  padding-inline: 6px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
 </style>
 </head>
 
@@ -197,6 +216,7 @@ html:has(.bio-dialog[open]) { overflow: hidden; }
       <a target="_blank" href="https://www.facebook.com/profile.php?id=61596536045287"><i
           class="site-icon site-icon-facebook-f" aria-hidden="true"></i></a>
       <a target="_blank" href="https://wa.me/989138381557"><i class="site-icon site-icon-whatsapp" aria-hidden="true"></i></a>
+      <span class="about-phone" dir="ltr">+9809138381557</span>
     </div>
   </div>
 
