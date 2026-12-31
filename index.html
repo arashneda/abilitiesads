@@ -324,6 +324,9 @@ body { background: #133a5e; }
 }
 .tile.brand-reserved { cursor: default; }
 .tile.brand-reserved .slide { display: none; }
+/* Only visible navigation controls should intercept touches above the gallery. */
+.menu-container { pointer-events: none; }
+.menu-container .hamburger, .menu-container .menu.show a { pointer-events: auto; }
 </style>
     <title>Abilities Advertising Agency | Creative & Digital Solutions</title>
   </head>
