@@ -21,6 +21,78 @@
 
   <title>About Us</title>
   <link rel="stylesheet" href="./css/internal-navigation.css">
+<style>
+.profile-card { border: 0; font: inherit; }
+.profile-summary { font-size: 14px; font-weight: 700; text-align: center; color: #fafbfb; }
+.profile-card:focus-visible, .bio-close:focus-visible { outline: 2px solid #557eaa; outline-offset: 3px; }
+html:has(.bio-dialog[open]) { overflow: hidden; }
+.bio-dialog {
+  --portrait: clamp(80px, 12vw, 104px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(640px, calc(100% - 26px));
+  max-width: none;
+  max-height: 95dvh;
+  border: 0;
+  background: transparent;
+  color: #171717;
+  overflow: visible;
+}
+.bio-dialog::backdrop { background: rgb(6 19 32 / 72%); }
+.bio-shell { position: relative; padding-top: calc(var(--portrait) / 2); }
+.bio-portrait {
+  position: absolute; z-index: 1; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: var(--portrait); height: var(--portrait);
+  border: 4px solid #fff; border-radius: 50%;
+  object-fit: cover; background: #e8edf2;
+  box-shadow: 0 4px 12px rgb(19 58 94 / 18%);
+}
+.bio-surface {
+  position: relative; background: #fff; border-radius: 18px;
+  box-shadow: 0 14px 45px rgb(6 19 32 / 28%);
+}
+.bio-close {
+  position: absolute; z-index: 2; top: 10px; right: 12px;
+  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  background: #edf2f6; color: #133a5e; cursor: pointer; font: 26px/1 Arial,sans-serif;
+}
+.bio-content {
+  max-height: calc(91dvh - var(--portrait) / 2);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(var(--portrait) / 2 + 16px) clamp(20px, 5vw, 44px) 28px;
+  border-radius: inherit; font-size: 14px; line-height: 1.6;
+}
+.bio-name { text-align: center; font-size: clamp(21px, 4vw, 27px); line-height: 1.2; }
+.bio-role { margin: 6px 0 18px; text-align: center; color: #133a5e; font-size: 13px; }
+.bio-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e4ebf1; }
+.bio-section h3 { margin: 0 0 4px; color: #133a5e; font-size: 14px; }
+.bio-dialog[open] .bio-shell { animation: bio-enter 200ms ease-out both; }
+@keyframes bio-enter { from { opacity: 0; transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { .bio-dialog[open] .bio-shell { animation: none; } }
+.bio-portrait-button {
+  position: absolute; z-index: 1; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: var(--portrait); height: var(--portrait);
+  border: 0; padding: 0; border-radius: 50%; background: transparent;
+  cursor: zoom-in;
+}
+.bio-portrait-button:focus-visible { outline: 2px solid #557eaa; outline-offset: 3px; }
+.bio-portrait-button .bio-portrait { display: block; position: static; transform: none; }
+.bio-photo-viewer {
+  position: fixed; inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 0; width: max-content; height: max-content;
+  max-width: calc(100% - 24px); max-height: 90dvh; border: 0;
+  border-radius: 12px; background: #0a1722; overflow: hidden;
+}
+.bio-photo-viewer::backdrop { background: rgb(6 19 32 / 80%); }
+.bio-photo-viewer img {
+  display: block; width: auto; height: auto;
+  max-width: min(700px, calc(100vw - 24px)); max-height: 90dvh;
+  object-fit: contain; object-position: center; margin: auto;
+}
+</style>
 </head>
 
 <body class="internal-nav-page internal-nav-dark internal-nav-no-header">
@@ -56,18 +128,42 @@
     </ul>
   </nav>
 </aside>
-  <!-- POPUP -->
-  <div class="container-aboutus" id="popup">
-    <div class="modal">
-      <button id="closeBtn" class="close-btn">
-        <i class="site-icon site-icon-times" aria-hidden="true"></i>
+  <dialog class="bio-dialog" id="profileDialog">
+    <div class="bio-shell">
+      <button type="button" class="bio-portrait-button" aria-label="Enlarge profile photo" aria-haspopup="dialog">
+        <img class="bio-portrait" id="bioPortrait" width="104" height="104" alt="">
       </button>
-
-      <img id="popupImg" src="" alt="Profile Image" />
-      <h2 id="popupName"></h2>
-      <p id="popupBio"></p>
+      <div class="bio-surface">
+        <button type="button" class="bio-close" aria-label="Close profile" autofocus>×</button>
+        <div class="bio-content">
+          <article id="bio-neda" hidden>
+  <h2 class="bio-name" id="name-neda">Neda Shirazi</h2>
+  <p class="bio-role">Photographer · Graphic Designer · Branding Manager</p>
+  <p class="bio-intro">Neda Shirazi is a visual artist, photographer, graphic designer, and educator with a master’s degree in Art and Visual Communication. Her practice brings together photography, visual storytelling, branding, and creative education.</p>
+  <section class="bio-section"><h3>Branding &amp; Creative Practice</h3><p>Neda is Branding Manager at Raymon Airlines, where she helps develop the company’s visual identity and advertising. She has also worked as a freelance designer and advertising consultant.</p></section>
+  <section class="bio-section"><h3>Education &amp; Social Impact</h3><p>Neda has taught photography and graphic design at universities and educational institutions. She used photography to support self-expression among autistic students and organized an exhibition of work by eight students at Tehran Artists’ House. Her collaborators include Rasam Art University and Mita Charity.</p></section>
+  <section class="bio-section"><h3>Exhibitions &amp; Publications</h3><p>Her work has been exhibited in Iran, Italy, Greece, and Turkey, including at Modica Gallery and Apollon Art Gallery. She wrote <cite>Knowledge of Billboard Design</cite>, published by Chero Publication, and has contributed to editorial projects, including an encyclopedia on urban geography in Persian literature.</p></section>
+  <section class="bio-section"><h3>Areas of Expertise</h3><p>Photography and image editing · Graphic and editorial design · Visual identity and advertising · Creative direction · Exhibition curation · Educational program design</p></section>
+</article>
+<article id="bio-alireza" hidden>
+  <h2 class="bio-name" id="name-alireza">Alireza Allamehzadeh</h2>
+  <p class="bio-role">Photographer · Visual Artist · Web Designer &amp; Developer</p>
+  <p class="bio-intro">Alireza Allamehzadeh is a photographer, visual artist, and web designer and developer with more than 30 years of experience in art and visual communication.</p>
+  <section class="bio-section"><h3>Creative Direction &amp; Projects</h3><p>Alireza founded ANO Art Group in collaboration with Neda Shirazi. The group has completed more than 20 projects for commercial, cultural, and institutional clients across photography, web design, branding, advertising, and video production.</p></section>
+  <section class="bio-section"><h3>Photography &amp; Education</h3><p>He has taught more than 200 photography students through courses and workshops. He has also used photography in educational work with autistic children and teenagers, helping students participate in a group exhibition at Tehran Artists’ House.</p></section>
+  <section class="bio-section"><h3>Exhibitions &amp; Recognition</h3><p>His photography has received recognition through 35AWARDS (2023–2024) and has been shown in group exhibitions in Iran. He is developing a book on digital photography that brings together technical knowledge and practical experience.</p></section>
+  <section class="bio-section"><h3>Areas of Expertise</h3><p>Photography and image editing · Responsive web design and UI/UX · WordPress and front-end development · Branding and advertising · Video editing and motion graphics</p></section>
+  <section class="bio-section"><h3>Tools &amp; Technologies</h3><p>HTML, CSS, JavaScript, React, Bootstrap, jQuery, GSAP, Git and GitHub · Photoshop, Lightroom, After Effects, Premiere Pro, and Adobe XD</p></section>
+</article>
+        </div>
+      </div>
     </div>
-  </div>
+  </dialog>
+
+  <dialog class="bio-photo-viewer" id="bioPhotoViewer" aria-label="Profile photo">
+    <button type="button" class="bio-close" aria-label="Close enlarged photo" autofocus>×</button>
+    <img id="bioLargePhoto" alt="">
+  </dialog>
 
   <!-- MAIN -->
   <div class="container-box">
@@ -79,127 +175,16 @@
     <!-- CARDS -->
     <div class="container-card">
       <!-- NEDA -->
-      <div class="card profile-card" data-name="Neda Shirazi" data-img="./photo-resorces/neda-photo.jpg"
-        data-bio="Neda Shirazi
-
-Photographer · Graphic Designer · Branding Manager
-
-Neda Shirazi is a visual artist, photographer, graphic designer, and educator with a Master’s degree in Art and Visual Communication.
-
-Her professional practice combines photography, graphic design, visual communication, branding, and advertising, with a particular interest in visual storytelling and creative education. Alongside her professional work, she has taught photography and graphic design at universities and educational institutions, making teaching an important part of her artistic and professional journey.
-
-Neda has also worked as a freelance designer and advertising consultant for a range of organizations and companies. She currently serves as the Branding Manager at Raymon Airlines, where she is involved in developing and managing the company’s visual identity, branding, and advertising activities.
-
-Art, Education & Social Impact
-
-Beyond commercial and academic projects, one of the most meaningful parts of Neda’s work has been her collaboration with students with autism. Through photography-based educational methods, she has explored ways to help students express themselves and communicate through images and visual storytelling.
-
-As part of this work, she organized a group photography exhibition at Tehran Artists’ House, featuring the work of eight autistic students. This experience became one of the most significant and memorable projects of her professional career.
-
-Over the years, Neda has collaborated with universities, educational organizations, and cultural institutions, including **Rasam Art University and Mita Charity, working in different roles as an educator, consultant, designer, and creative professional.
-
-Exhibitions & Publications
-
-Neda has participated in international and group exhibitions, with her works presented at venues and exhibitions in Iran, Italy, Greece, and Turkey, including Tehran Artists’ House, Modica Gallery in Italy, art exhibitions in Athens, and Apollon Art Gallery in Istanbul.
-
-She is also the author of the book “Knowledge of Billboard Design,”published by Chero Publication. In addition, she has contributed to the layout and visual design of several books and publications, including an encyclopedia project focusing on urban geography in Persian literature.
-
-Creative Practice
-
-Her creative work encompasses:
-
-* Photography
-* Graphic Design
-* Image Editing
-* Branding & Visual Identity
-* Advertising
-* Creative Direction
-* Exhibition Curation
-* Editorial Design
-* Visual Storytelling
-* Educational Program Design
-
-Neda works at the intersection of art, education, branding, and visual communication, combining academic experience with practical and commercial projects.">
-        <img src="./photo-resorces/neda-photo.webp" alt="Neda" />
-        <h2>Photographer, Graphic Designer, Advertising Manager</h2>
-      </div>
+      <button class="card profile-card" type="button" data-profile="neda" aria-haspopup="dialog" aria-label="Read Neda Shirazi’s profile">
+        <img src="./photo-resorces/neda-photo.webp" alt="" />
+        <span class="profile-summary">Photographer, Graphic Designer, Advertising Manager</span>
+      </button>
 
       <!-- ARASH -->
-      <div class="card profile-card" data-name="Alireza Allamehzadeh" data-img="./photo-resorces/arash-photo.jpg"
-        data-bio="English Version (Web / Professional Bio)
-
-
-
-## Creativity, Experience & Visual Communication
-
-Hi, I’m Alireza Allamezadeh — a web designer and developer, photographer, and visual artist with more than 30 years of experience in art and visual communication.
-
-I am the founder of ANO Art Group, established in collaboration with **Neda Shirazi**. ANO is a creative group working across multiple areas of visual communication, including web design and development, photography, video production, branding, and advertising for commercial, cultural, and institutional clients.
-
-Over the years, we have completed more than 20 creative projects for different organizations and companies, combining artistic vision with practical communication and digital solutions.
-
-Our Approach At ANO, we believe that effective visual communication is more than creating something visually attractive. It is about understanding an idea, finding the right visual language, and transforming it into a clear and meaningful experience.
-
-Our work brings together design, photography, technology, and storytelling to create visual solutions that are both functional and distinctive.
-
-## Photography & Education
-
-Photography has been an important part of my professional and artistic journey for many years. Alongside my professional work, I have trained more than **200 photography students** through educational programs and workshops.
-
-I have also worked with children and teenagers with autism**, using photography and creative activities as educational tools. One of the most meaningful experiences of this work was helping students participate in a group photography exhibition at the Iran Artists’ House in Tehran.
-
-Teaching has become an important part of my creative practice, allowing me to share technical knowledge while encouraging observation, creativity, and visual expression.
-
-Web & Digital Development
-
-My work also extends into digital design and web development. I design and develop websites for businesses and organizations, combining visual design with front-end development and user experience.
-
-My technical experience includes:
-
-* UI/UX Design
-* WordPress
-* HTML & CSS
-* JavaScript
-* Bootstrap, Grid & Flexbox
-* jQuery & GSAP
-* React
-* Git & GitHub
-* Basic SEO
-* Regex
-
-I also work professionally with **Adobe Photoshop, After Effects, Premiere Pro, Lightroom, and Adobe XD**, allowing me to handle projects from initial visual concepts through design, photography, video, and digital implementation.
-
- Recognition & Experience
-
-My photography has been recognized through international photography competitions and exhibitions, including 35AWARDS (2023–2024), as well as several group exhibitions in leading art galleries in Iran.
-
-Alongside my professional and artistic activities, I am currently developing a comprehensive book on **digital photography**, bringing together technical knowledge and practical experience accumulated over years of working in the field.
-
-## What We Do
-
-Photography
-Professional photography, commercial photography, image editing, and visual storytelling.
-
-Web Design & Development
-Responsive websites, UI/UX design, WordPress development, and front-end solutions.
-
-Branding & Advertising
-Visual identity, advertising campaigns, creative concepts, and brand communication.
-
-Video Production
-Creative video production, editing, motion graphics, and promotional content.
-
-  Beyond Work
-
-Beyond my professional activities, I am interested in travel, coding, cultural studies, cooking, and public speaking — interests that continuously influence the way I observe, learn, and create.
-
-### Creating with Purpose
-
-With more than three decades of experience across art, photography, design, and digital media, our goal is simple: to turn ideas into meaningful visual experiences.
-">
-        <img src="./photo-resorces/arash-photo.webp" alt="Arash" />
-        <h2>Photographer, Editor, Web Designer</h2>
-      </div>
+      <button class="card profile-card" type="button" data-profile="alireza" aria-haspopup="dialog" aria-label="Read Alireza Allamehzadeh’s profile">
+        <img src="./photo-resorces/arash-photo.webp" alt="" />
+        <span class="profile-summary">Photographer, Editor, Web Designer</span>
+      </button>
     </div>
 
     <!-- SOCIAL -->
@@ -216,7 +201,47 @@ With more than three decades of experience across art, photography, design, and 
   </div>
 
   <!-- JS -->
-  <script src="./script/aboutus.js"></script>
+  <script>
+(() => {
+  const dialog = document.querySelector('#profileDialog');
+  const portrait = document.querySelector('#bioPortrait');
+  const content = dialog.querySelector('.bio-content');
+  const profiles = [...content.querySelectorAll('article')];
+  const zoomButton = dialog.querySelector('.bio-portrait-button');
+  const viewer = document.querySelector('#bioPhotoViewer');
+  const largePhoto = document.querySelector('#bioLargePhoto');
+  let opener;
+
+  zoomButton.addEventListener('click', () => {
+    largePhoto.src = portrait.currentSrc || portrait.src;
+    largePhoto.alt = document.getElementById(dialog.getAttribute('aria-labelledby')).textContent;
+    viewer.showModal();
+  });
+  viewer.querySelector('.bio-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => zoomButton.focus());
+
+  for (const card of document.querySelectorAll('.profile-card')) {
+    card.addEventListener('click', () => {
+      const profile = document.getElementById('bio-' + card.dataset.profile);
+      const photo = card.querySelector('img');
+      for (const entry of profiles) entry.hidden = entry !== profile;
+      portrait.src = photo.currentSrc || photo.src;
+      dialog.setAttribute('aria-labelledby', 'name-' + card.dataset.profile);
+      opener = card;
+      dialog.showModal();
+      content.scrollTop = 0;
+    });
+  }
+  dialog.querySelector('.bio-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus());
+})();
+</script>
 <button class="internal-nav-back-to-top" id="internalNavBackToTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><i class="site-nav-arrow" aria-hidden="true"></i></button>
   <script src="./script/internal-navigation.js" defer></script>
 </body>
