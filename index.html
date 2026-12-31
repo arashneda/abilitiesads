@@ -15,7 +15,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     
-    <link rel="stylesheet" href="./css/fonts-local.css">
 
 
 <style>
@@ -654,6 +653,18 @@ tiles.forEach(tile => {
   });
 });
 
+function loadMenuFonts() {
+  if (document.getElementById('home-menu-fonts')) return;
+  const stylesheet = document.createElement('link');
+  stylesheet.id = 'home-menu-fonts';
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = './css/fonts-local.css';
+  document.head.append(stylesheet);
+}
+
+hamburger.addEventListener('focus', loadMenuFonts, { once: true });
+hamburger.addEventListener('click', loadMenuFonts, { once: true });
+hamburger.addEventListener('pointerenter', loadMenuFonts, { once: true });
 hamburger.addEventListener('pointerenter', event => {
   if (event.pointerType === 'mouse') assemble();
 });
